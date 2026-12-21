@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ON·STAGE — 무대를 걸어둔 전시관</title>
-  <meta name="claude:search" content="공연 예매 플랫폼 ON·STAGE의 메인 화면 시안. 3D 갤러리 벽에 장르별 랭킹 공연 포스터가 걸려 있고 클릭하면 상세 정보가 열린다. 아래로 추천 공연, 장르별 탐색, 날짜에 마우스를 올리면 그날 공연이 나오는 달력, 카운트다운과 알림 버튼이 있는 티켓 오픈 예정 일정, 하늘색 띠에 쿠폰 혜택을 모은 이벤트 배너, 반쪽 티켓 모양 카드에 예매자 평점과 후기 수를 담은 관객 평점 섹션이 이어진다.">
+  <meta name="claude:search" content="공연 예매 플랫폼 ON·STAGE의 메인 화면 시안. 3D 갤러리 벽에 장르별 랭킹 공연 포스터가 걸려 있고 클릭하면 상세 정보가 열린다. 아래로 추천 공연, 장르별 탐색, 날짜에 마우스를 올리면 그날 공연이 나오는 달력, 카운트다운과 알림 버튼이 있는 티켓 오픈 예정 일정, 하늘색 띠에 쿠폰 혜택을 모은 이벤트 배너, 반쪽 티켓 모양 카드에 예매자 평점과 후기 수를 담은 관객 평점 섹션, 위쪽 모서리가 둥근 하늘색 푸터가 이어진다.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/tickets.css">
   <link rel="stylesheet" href="css/promo.css">
   <link rel="stylesheet" href="css/reviews.css">
+  <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
 
@@ -327,6 +328,50 @@
     </div>
   </section>
   <!-- ===== /AUDIENCE RATINGS ===== -->
+
+  <!-- ===== FOOTER: sky band with rounded top corners ===== -->
+  <footer class="site-foot" id="footer">
+    <div class="site-foot__top">
+      <div class="site-foot__card">
+        <a class="site-foot__logo" href="#intro" aria-label="ON·STAGE 맨 위로">ON·STAGE</a>
+        <p>오늘 밤의 무대를 가장 먼저.<br>공연 소식과 티켓 오픈 알림을 받아 보세요.</p>
+        <a class="site-foot__btn" href="#programme">공연 예매하러 가기 <span aria-hidden="true">→</span></a>
+      </div>
+      <nav class="site-foot__cols" aria-label="사이트 메뉴">
+        <div>
+          <h2>공연</h2>
+          <a href="#intro">장르별 랭킹</a>
+          <a href="#featured">이번 시즌 추천</a>
+          <a href="#genres">장르별 둘러보기</a>
+          <a href="#programme">공연 일정</a>
+          <a href="#tickets">티켓 오픈 예정</a>
+        </div>
+        <div>
+          <h2>혜택</h2>
+          <a href="#promo">이벤트·쿠폰</a>
+          <a href="#reviews">관객 평점</a>
+          <a href="#footer">멤버십</a>
+        </div>
+        <div>
+          <h2>고객 안내</h2>
+          <a href="#footer">예매 방법</a>
+          <a href="#footer">취소·환불 규정</a>
+          <a href="#footer">자주 묻는 질문</a>
+          <a href="#footer">1:1 문의</a>
+        </div>
+        <div class="site-foot__cs">
+          <h2>고객센터</h2>
+          <b>1588-0000</b>
+          <p>평일 09:00 – 18:00<br>점심 12:00 – 13:00<br>주말·공휴일 휴무</p>
+        </div>
+      </nav>
+    </div>
+    <div class="site-foot__legal">
+      <span>© 2026 ON·STAGE · 디자인 시안 (고객센터 번호와 운영 시간은 예시예요)</span>
+      <span class="site-foot__links"><a href="#footer">이용약관</a><a href="#footer"><b>개인정보처리방침</b></a><a href="#footer">청소년보호정책</a></span>
+    </div>
+  </footer>
+  <!-- ===== /FOOTER ===== -->
 
   <!-- detail dialog (shared by both sections) -->
   <div class="detail" data-detail hidden>
