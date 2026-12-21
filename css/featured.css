@@ -1,0 +1,136 @@
+/* =========================================================
+   ON·STAGE — FEATURED SHOWS (cover story)
+   A magazine cover on the left whose colour, poster and big
+   title follow the show picked in the index on the right.
+   Uses the tokens defined in intro.css.
+   ========================================================= */
+.featured {
+  position: relative;
+  padding: 56px 40px 112px;
+  background: var(--ivory);   /* same as the hero fade, so there is no seam */
+  color: var(--ink);
+}
+
+/* scroll reveal (own class so the schedule section's .reveal is untouched) */
+.f-reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.f-reveal.is-in { opacity: 1; transform: none; }
+
+.featured__grid {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 56px; align-items: stretch;
+}
+
+/* ---------- cover ---------- */
+.cover {
+  --cbg: #3A3F8F; --cfg: #FFFFFF;
+  position: relative; overflow: hidden; min-height: 740px; border-radius: 28px;
+  display: flex; align-items: center; gap: 44px; padding: 80px 48px 150px;
+  background: var(--cbg); color: var(--cfg);
+  transition: background-color .7s ease, color .4s, opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.cover__mast {
+  position: absolute; left: 40px; right: 40px; top: 26px; z-index: 3;
+  display: flex; justify-content: space-between; gap: 16px; letter-spacing: .14em;
+}
+.cover__word {
+  position: absolute; left: 0; right: 0; bottom: -0.16em; z-index: 1; pointer-events: none;
+  font-family: var(--font-grotesk); font-weight: 800; font-size: clamp(100px, 11.5vw, 190px);
+  line-height: .8; letter-spacing: -0.06em; white-space: nowrap;
+}
+.cover__word span { display: inline-block; padding-left: 24px; will-change: transform; transition: opacity .35s; }
+.cover__word span.is-swap { opacity: 0; }
+
+.cover__poster {
+  position: relative; z-index: 2; flex: 0 0 auto; width: clamp(240px, 22vw, 330px);
+  padding: 0; border: none; background: none; cursor: pointer;
+  transform: rotate(-3deg); transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.cover__poster:hover, .cover__poster:focus-visible { transform: rotate(0deg) scale(1.02); }
+.cover__plate {
+  position: absolute; inset: 0; background: var(--cfg); opacity: .14;
+  transform: translate(18px, 18px); transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.cover__poster:hover .cover__plate { transform: translate(26px, 26px); }
+.cover__frame {
+  position: relative; display: block; padding: 12px; background: var(--paper); border: 5px solid #1A1A2E;
+  box-shadow: 0 26px 50px rgba(0,0,0,.35);
+}
+.cover__frame img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: opacity .3s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.cover__frame img.is-swap { opacity: 0; transform: scale(1.04); }
+
+.cover__text { position: relative; z-index: 2; max-width: 320px; align-self: flex-start; margin-top: 40px; transition: opacity .3s; }
+.cover__text.is-swap { opacity: 0; }
+.cover__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.cover__genre { display: inline-flex; align-items: center; gap: 7px; }
+.cover__genre i { width: 8px; height: 8px; background: var(--g, var(--orange)); box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
+.cover__status { padding: 2px 7px; border: 1px solid currentColor; }
+.cover__status.is-hot { background: var(--orange); border-color: var(--orange); color: #fff; }
+.cover__title { margin: 14px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 3vw, 46px); line-height: 1.06; }
+.cover__en { margin-top: 8px; font-family: var(--font-grotesk); font-weight: 800; font-size: 12px; letter-spacing: .12em; opacity: .75; }
+.cover__note { margin: 16px 0 0; font-size: 15px; line-height: 1.7; opacity: .88; }
+.cover__facts { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid currentColor; display: grid; grid-template-columns: 40px 1fr; row-gap: 4px; font-size: 13px; }
+.cover__facts dt { font-weight: 700; }
+.cover__facts dd { margin: 0; opacity: .85; }
+.cover__actions { display: flex; align-items: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+.cover__book {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px;
+  background: var(--cfg); color: var(--cbg); font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.cover__book:hover { color: var(--cbg); opacity: .88; }
+.cover__more {
+  min-height: 44px; padding: 0; border: none; background: none; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--cfg);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+}
+
+/* ---------- side: title + index ---------- */
+.featured__side { display: flex; flex-direction: column; }
+.featured__kicker { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--ink-soft); }
+.featured__title { margin: 10px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 3.6vw, 54px); line-height: 1.04; }
+.featured__title span { color: var(--orange); }
+.featured__lead { margin: 14px 0 28px; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+
+.featured__index { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.idx-item {
+  width: 100%; display: grid; grid-template-columns: 44px 60px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  padding: 13px 10px 13px 0; border: none; border-bottom: 1px solid rgba(33,33,33,.18);
+  background: none; cursor: pointer; text-align: left; font: inherit; color: var(--ink);
+  transition: padding .3s, background-color .3s;
+}
+.idx-item__no { font-family: var(--font-grotesk); font-weight: 800; font-size: 22px; }
+.idx-item img { width: 60px; aspect-ratio: 3 / 4; object-fit: cover; border: 3px solid #1A1A2E; filter: grayscale(1); transition: filter .3s; }
+.idx-item b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.25; }
+.idx-item small { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 12px; }
+.idx-item__arrow { font-size: 18px; opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .3s; }
+.idx-item:hover, .idx-item[aria-current="true"] { padding-left: 12px; background: var(--yellow); border-radius: 16px; }
+.idx-item:hover img, .idx-item[aria-current="true"] img { filter: none; }
+.idx-item:hover .idx-item__arrow, .idx-item[aria-current="true"] .idx-item__arrow { opacity: 1; transform: none; }
+
+.featured__next { margin-top: auto; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.featured__next-link {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  font-family: var(--font-display); font-size: 22px; text-decoration: none;
+}
+.featured__next-link span { display: inline-block; transition: transform .3s; }
+.featured__next-link:hover span { transform: translateX(5px); }
+.featured__next-link--soft { font-family: var(--font-body); font-size: 14px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.featured__next-link--soft:hover span { transform: translateY(4px); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 1000px) {
+  .featured { padding: 40px 20px 88px; }
+  .featured__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  /* phones: heading → cover → index → links */
+  .featured__side { display: contents; }
+  .featured__side > :first-child { order: -1; }
+  .featured__index { order: 1; }
+  .featured__next { order: 2; padding-top: 0; }
+  .cover { min-height: 0; flex-direction: column; align-items: flex-start; padding: 64px 24px 120px; gap: 28px; }
+  .cover__text { margin-top: 0; }
+  .cover__mast { left: 20px; right: 20px; }
+  .cover__mast span:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-reveal { opacity: 1; transform: none; transition: none; }
+  .cover, .cover__poster, .cover__plate, .cover__frame img, .cover__text, .cover__word span, .idx-item { transition: none; }
+}

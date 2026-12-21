@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ON·STAGE — 무대를 걸어둔 전시관</title>
+  <meta name="claude:search" content="공연 예매 플랫폼 ON·STAGE의 메인 화면 시안. 3D 갤러리 벽에 장르별 랭킹 공연 포스터가 걸려 있고 클릭하면 상세 정보가 열린다. 아래로 추천 공연, 장르별 탐색, 날짜에 마우스를 올리면 그날 공연이 나오는 달력, 카운트다운과 알림 버튼이 있는 티켓 오픈 예정 일정, 하늘색 띠에 쿠폰 혜택을 모은 이벤트 배너, 반쪽 티켓 모양 카드에 예매자 평점과 후기 수를 담은 관객 평점 섹션이 이어진다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/featured.css">
+  <link rel="stylesheet" href="css/genres.css">
+  <link rel="stylesheet" href="css/programme.css">
+  <link rel="stylesheet" href="css/tickets.css">
+  <link rel="stylesheet" href="css/promo.css">
+  <link rel="stylesheet" href="css/reviews.css">
+</head>
+<body>
+
+  <!-- ===== INTRO SECTION ===== -->
+  <section class="intro" id="intro" data-intro aria-label="장르별 랭킹 포스터 전시관">
+
+    <!-- 3D gallery room -->
+    <div class="intro__camera" data-camera>
+      <div class="intro__world" data-world>
+        <div class="room room--floor" aria-hidden="true">
+          <i class="floor__sun floor__sun--1"></i><i class="floor__sun floor__sun--2"></i><i class="floor__sun floor__sun--3"></i>
+        </div>
+        <div class="room room--ceiling" aria-hidden="true">
+          <div class="room__rail"></div>
+          <i class="room__sky room__sky--1"></i><i class="room__sky room__sky--2"></i><i class="room__sky room__sky--3"></i>
+        </div>
+        <div class="room room--back" aria-hidden="true">
+          <div class="room__supergraphic">ON STAGE</div>
+          <div class="room__key"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="room room--left" aria-hidden="true"></div>
+        <div class="room room--right" aria-hidden="true"></div>
+        <!-- curved corner strips, light washes, track spots and posters are added by js/intro-gallery.js -->
+      </div>
+    </div>
+
+    <!-- floor fades into the next section -->
+    <div class="intro__fade" aria-hidden="true"></div>
+
+    <!-- header -->
+    <header class="intro__header">
+      <a href="#intro" class="intro__logo">ON·STAGE</a>
+      <nav class="intro__nav" aria-label="장르 메뉴">
+        <a href="#musical">뮤지컬</a>
+        <a href="#play">연극</a>
+        <a href="#concert">콘서트</a>
+        <a href="#classic">클래식·무용</a>
+        <a href="#exhibition">전시</a>
+        <a href="#kids">아동·가족</a>
+      </nav>
+      <div class="intro__actions">
+        <button type="button" class="icon-btn icon-btn--soft" aria-label="공연 검색">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+        <a href="#login" class="intro__login">로그인</a>
+        <a href="#book" class="pill-btn">예매하기</a>
+      </div>
+    </header>
+
+    <!-- bottom left: title + navigation -->
+    <div class="intro__title-block" data-fade>
+      <div class="mono">ROOM 01 — GENRE TOP 2 · 2026—27 WINTER</div>
+      <h1 class="intro__title">무대를 걸어둔 <span>전시관</span></h1>
+      <div class="intro__controls">
+        <button type="button" class="icon-btn" aria-label="이전 작품" data-prev>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="intro__counter mono" aria-live="polite"><span data-counter>05</span> / <span data-total>12</span></div>
+        <button type="button" class="icon-btn" aria-label="다음 작품" data-next>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="intro__progress" aria-hidden="true"><div data-progress></div></div>
+        <div class="intro__hint mono">DRAG TO EXPLORE</div>
+      </div>
+    </div>
+
+    <!-- scroll cue -->
+    <a href="#programme" class="scroll-cue" data-fade aria-label="다음 섹션으로 이동">
+      <span class="mono">SCROLL</span><span class="scroll-cue__line"><i></i></span>
+    </a>
+
+    <!-- bottom right: current work on a translucent charcoal panel -->
+    <div class="intro__caption" data-fade>
+      <div class="intro__caption-meta mono"><span data-cap-no>No.05 — 뮤지컬</span><span class="rank-chip" data-cap-rank>RANK 1</span></div>
+      <div class="intro__caption-title" data-cap-title>레베카</div>
+      <div class="intro__caption-rule"></div>
+      <div class="intro__caption-date" data-cap-date></div>
+      <div class="intro__caption-venue" data-cap-venue></div>
+      <button type="button" class="text-btn" data-open-current>상세 정보 보기 →</button>
+    </div>
+  </section>
+  <!-- ===== /INTRO SECTION ===== -->
+
+  <!-- wavy marquee band over the seam (text set by js/intro-gallery.js) -->
+  <div class="marquee" aria-hidden="true">
+    <svg viewBox="0 0 1440 132" preserveAspectRatio="xMidYMid meet">
+      <path id="marquee-path" class="marquee__band" d="M-1680 66 Q-1560 30 -1440 66 T-1200 66 T-960 66 T-720 66 T-480 66 T-240 66 T0 66 T240 66 T480 66 T720 66 T960 66 T1200 66 T1440 66 T1680 66 T1920 66"/>
+      <text class="marquee__text"><textPath href="#marquee-path" data-marquee></textPath></text>
+    </svg>
+  </div>
+
+  <!-- ===== FEATURED SHOWS: cover story + index ===== -->
+  <section class="featured" id="featured" data-featured aria-labelledby="featured-title">
+    <div class="featured__grid">
+      <div class="cover f-reveal" data-cover>
+        <div class="cover__mast mono"><span>ON·STAGE MAGAZINE</span><span data-cover-issue>ISSUE 01 / 05</span><span>2026—27 WINTER</span></div>
+        <div class="cover__word" aria-hidden="true"><span data-cover-word>REBECCA</span></div>
+        <button type="button" class="cover__poster" data-cover-poster aria-label="상세 정보 보기">
+          <span class="cover__plate" aria-hidden="true"></span>
+          <span class="cover__frame"><img src="" alt="" data-cover-img draggable="false"></span>
+        </button>
+        <div class="cover__text" aria-live="polite">
+          <div class="cover__meta mono"><span class="cover__genre"><i></i><span data-cover-genre></span></span><span data-cover-rank></span><span class="cover__status" data-cover-status></span></div>
+          <h3 class="cover__title" data-cover-title></h3>
+          <div class="cover__en" data-cover-en></div>
+          <p class="cover__note" data-cover-note></p>
+          <dl class="cover__facts"><dt>기간</dt><dd data-cover-date></dd><dt>장소</dt><dd data-cover-venue></dd></dl>
+          <div class="cover__actions"><a href="#book" class="cover__book">예매하기</a><button type="button" class="cover__more" data-cover-more>상세 정보</button></div>
+        </div>
+      </div>
+
+      <div class="featured__side">
+        <div class="f-reveal">
+          <div class="featured__kicker mono"><span>FEATURED SHOWS</span><span>IN THIS ISSUE</span></div>
+          <h2 class="featured__title" id="featured-title">이번 호의 <span>무대</span></h2>
+          <p class="featured__lead">ON·STAGE가 이번 시즌에 먼저 권하는 다섯 편이에요. 목차에 마우스를 올리면 표지가 바뀌고, 누르면 상세 정보가 열려요.</p>
+        </div>
+        <ol class="featured__index f-reveal" data-cover-index></ol>
+        <div class="featured__next f-reveal">
+          <a href="#genres" class="featured__next-link">장르별로 둘러보기 <span aria-hidden="true">→</span></a>
+          <a href="#programme" class="featured__next-link featured__next-link--soft">날짜별 공연 일정 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== /FEATURED SHOWS ===== -->
+
+  <!-- ===== GENRES: horizontal film strip, pinned while scrolling ===== -->
+  <section class="genres" id="genres" data-genres aria-labelledby="genres-title">
+    <div class="genres__pin">
+      <div class="genres__top">
+        <div>
+          <div class="genres__kicker mono"><span>BROWSE BY GENRE</span><span>6 ROOMS</span></div>
+          <h2 class="genres__title" id="genres-title">장르별로 <span>둘러보기</span></h2>
+        </div>
+        <div class="genres__nav">
+          <ol class="genres__tabs mono" data-genre-tabs></ol>
+          <div class="genres__progress" aria-hidden="true"><i data-genre-progress></i></div>
+        </div>
+      </div>
+      <div class="genres__viewport">
+        <div class="genres__track" data-genre-track></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== /GENRES ===== -->
+
+  <!-- ===== PROGRAMME SECTION: what's on, day by day ===== -->
+  <section class="programme" id="programme" data-programme aria-labelledby="programme-title">
+    <div class="programme__board reveal">
+      <!-- left: month calendar -->
+      <div class="cal" data-cal>
+        <div class="cal__kicker mono">ROOM 02 — PROGRAMME</div>
+        <h2 class="cal__title" id="programme-title">캘린더
+          <svg class="cal__icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7 13h2M11 13h2M15 13h2M7 16.5h2M11 16.5h2" stroke-linecap="round"/></svg>
+        </h2>
+        <p class="cal__sub">날짜에 마우스를 올리면 그날의 공연을 확인하실 수 있습니다. 누르면 날짜가 고정돼요.</p>
+
+        <div class="cal__head">
+          <div class="cal__month" aria-live="polite" data-cal-month></div>
+          <div class="cal__navs">
+            <button type="button" class="cal__nav cal__nav--prev" aria-label="이전 달" data-cal-prev>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="cal__nav cal__nav--next" aria-label="다음 달" data-cal-next>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="cal__dow mono" aria-hidden="true"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
+        <div class="cal__body">
+          <div class="cal__grid" role="grid" aria-label="날짜 선택" data-cal-grid></div>
+          <!-- popover under the hovered date -->
+          <div class="cal__pop" aria-hidden="true" data-cal-pop><ul data-cal-pop-list></ul></div>
+        </div>
+        <ul class="cal__legend mono" aria-label="장르 색상 안내" data-legend></ul>
+      </div>
+
+      <!-- right: shows on the hovered / pinned date -->
+      <div class="programme__panel">
+        <div class="programme__bar">
+          <div class="programme__date" data-sel-date></div>
+          <div class="programme__count mono" data-sel-count></div>
+        </div>
+        <ol class="programme__list" data-list aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+  <!-- ===== /PROGRAMME SECTION ===== -->
+
+  <!-- ===== TICKET OPEN: next openings with live countdowns ===== -->
+  <section class="tickets" id="tickets" data-tickets aria-labelledby="tickets-title">
+    <div class="tickets__head reveal">
+      <div>
+        <div class="tickets__kicker mono">ROOM 03 — TICKET OPEN</div>
+        <h2 class="tickets__title" id="tickets-title">티켓 오픈 <span>예정</span></h2>
+        <p class="tickets__lead">곧 예매가 열리는 공연이에요. 오른쪽 목록에 마우스를 올리면 왼쪽에서 남은 시간을 크게 볼 수 있고, 종 버튼으로 오픈 알림을 받을 수 있어요.</p>
+      </div>
+      <div class="tickets__now mono"><i aria-hidden="true"></i>NOW <span data-t-clock></span></div>
+    </div>
+
+    <div class="tickets__body reveal">
+      <!-- left: the selected / next opening -->
+      <article class="t-feature" data-t-feature aria-live="polite">
+        <button type="button" class="t-feature__poster" data-f-poster aria-label="상세 정보 보기"><img data-f-img alt=""></button>
+        <div class="t-feature__info">
+          <div class="t-feature__top">
+            <div class="t-feature__meta"><span class="t-tag" data-f-tag></span><span class="t-feature__genre"><i></i><span data-f-genre></span></span></div>
+            <h3 class="t-feature__title" data-f-title></h3>
+            <p class="t-feature__venue" data-f-venue></p>
+            <ul class="t-feature__badges" data-f-badges></ul>
+          </div>
+
+          <div class="t-count">
+            <div class="t-count__label mono" data-cd-label></div>
+            <div class="t-count__digits" role="timer">
+              <div><b data-cd-d>00</b><small>DAYS</small></div><i>:</i>
+              <div><b data-cd-h>00</b><small>HRS</small></div><i>:</i>
+              <div><b data-cd-m>00</b><small>MIN</small></div><i>:</i>
+              <div><b data-cd-s>00</b><small>SEC</small></div>
+            </div>
+          </div>
+
+          <div class="t-feature__bottom">
+          <ol class="t-feature__rounds" data-f-rounds aria-label="오픈 일정"></ol>
+          <div class="t-feature__actions">
+            <button type="button" class="t-alarm" data-f-alarm>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+              <span data-label>오픈 알림 받기</span>
+            </button>
+            <button type="button" class="t-more" data-f-more>상세 정보 →</button>
+          </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- right: timeline -->
+      <div class="t-timeline">
+        <div class="t-timeline__head mono"><span>OPEN SCHEDULE</span><span><b data-t-total>00</b> SHOWS</span></div>
+        <ol class="t-timeline__list" data-t-list></ol>
+      </div>
+    </div>
+    <p class="t-timeline__note">오픈 일정은 NOL 티켓 기준이며 사정에 따라 바뀔 수 있어요.</p>
+
+    <div class="t-toast" role="status" data-t-toast></div>
+  </section>
+  <!-- ===== /TICKET OPEN ===== -->
+
+  <!-- ===== PROMO BAND: event benefits between the two dark rooms ===== -->
+  <section class="promo" id="promo" data-promo aria-labelledby="promo-title">
+    <div class="promo__inner">
+      <div class="promo__intro">
+        <div class="promo__kicker mono">ON·STAGE BENEFIT</div>
+        <h2 class="promo__title" id="promo-title">이번 겨울,<br>무대를 더 가볍게</h2>
+        <p class="promo__lead">쿠폰은 받기만 하면 예매할 때 자동으로 적용돼요.</p>
+        <p class="promo__note">예시 이벤트예요 · 2026.12.31까지</p>
+      </div>
+      <ul class="promo__list">
+        <li class="p-coupon" style="--c: var(--paper)">
+          <span class="p-coupon__tag">첫 예매</span>
+          <b class="p-coupon__big">3,000<small>원</small></b>
+          <p class="p-coupon__desc">ON·STAGE 첫 예매라면 공연 장르 상관없이 바로 할인</p>
+          <button type="button" class="p-coupon__btn" data-coupon="first" aria-pressed="false"><span>쿠폰 받기</span></button>
+        </li>
+        <li class="p-coupon" style="--c: var(--yellow)">
+          <span class="p-coupon__tag">얼리버드</span>
+          <b class="p-coupon__big">20<small>%</small></b>
+          <p class="p-coupon__desc">티켓 오픈 후 24시간 안에 예매하면 최대 1만 원까지</p>
+          <button type="button" class="p-coupon__btn" data-coupon="early" aria-pressed="false"><span>쿠폰 받기</span></button>
+        </li>
+        <li class="p-coupon" style="--c: var(--orange)">
+          <span class="p-coupon__tag">관람 후기</span>
+          <b class="p-coupon__big">1,000<small>P</small></b>
+          <p class="p-coupon__desc">관람 후 평점과 후기를 남기면 다음 예매에 쓸 포인트 적립</p>
+          <button type="button" class="p-coupon__btn" data-coupon="review" aria-pressed="false"><span>혜택 받기</span></button>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <!-- ===== /PROMO BAND ===== -->
+
+  <!-- ===== AUDIENCE RATINGS: real NOL 티켓 purchaser ratings ===== -->
+  <section class="reviews" id="reviews" data-reviews aria-labelledby="reviews-title">
+    <div class="reviews__head reveal">
+      <div class="reviews__intro">
+        <div class="reviews__kicker mono">ROOM 04 — AUDIENCE</div>
+        <h2 class="reviews__title" id="reviews-title">관객이 <span>먼저 본</span> 무대</h2>
+        <p class="reviews__lead">직접 예매하고 관람한 관객들이 남긴 평점이에요. 카드를 누르면 NOL 티켓에서 실제 후기를 읽을 수 있어요.</p>
+      </div>
+      <div class="reviews__stat" aria-label="전체 평균 평점">
+        <div class="reviews__avg"><b data-r-avg>0.0</b><span>/ 5</span></div>
+        <span class="r-stars r-stars--lg" data-r-avg-stars aria-hidden="true"><i></i></span>
+        <p class="reviews__sum">공연 <b data-r-shows>0</b>편 · 후기 <b data-r-total>0</b>개의 평균</p>
+      </div>
+    </div>
+
+    <div class="reviews__bar reveal">
+      <div class="reviews__chips" role="group" aria-label="장르" data-r-genres></div>
+      <div class="reviews__sort" role="group" aria-label="정렬">
+        <button type="button" class="r-sort" data-r-sort="count" aria-pressed="true">후기 많은 순</button>
+        <button type="button" class="r-sort" data-r-sort="rating" aria-pressed="false">평점 높은 순</button>
+      </div>
+    </div>
+
+    <ol class="reviews__grid" data-r-grid aria-live="polite"></ol>
+    <div class="reviews__foot">
+      <button type="button" class="reviews__more" data-r-more>전체 보기 ↓</button>
+      <p class="reviews__note">평점과 후기 수는 NOL 티켓 예매자 기준이에요 (2026.12.21 기준).</p>
+    </div>
+  </section>
+  <!-- ===== /AUDIENCE RATINGS ===== -->
+
+  <!-- detail dialog (shared by both sections) -->
+  <div class="detail" data-detail hidden>
+    <div class="detail__card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="detail__poster" data-d-wall>
+        <img data-d-img src="" alt="">
+      </div>
+      <div class="detail__body">
+        <div class="mono" data-d-meta></div>
+        <div>
+          <h2 class="detail__title" id="detail-title" data-d-title></h2>
+          <div class="detail__en" data-d-en></div>
+        </div>
+        <dl class="detail__facts">
+          <dt>기간</dt><dd data-d-date></dd>
+          <dt>장소</dt><dd data-d-venue></dd>
+          <dt>가격</dt><dd>[좌석 등급별 가격]</dd>
+        </dl>
+        <a class="detail__source" data-d-url href="#" target="_blank" rel="noopener">NOL 티켓에서 공연 정보 보기 ↗</a>
+        <div class="detail__actions">
+          <a href="#book" class="pill-btn pill-btn--lg">예매하기</a>
+          <button type="button" class="icon-btn icon-btn--lg" aria-label="관심 공연에 추가">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="icon-btn detail__close" aria-label="닫기" data-close>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/shows.js"></script>
+  <script src="js/intro-gallery.js"></script>
+  <script src="js/marquee.js"></script>
+  <script src="js/featured.js"></script>
+  <script src="js/genres.js"></script>
+  <script src="js/calendar-shows.js"></script>
+  <script src="js/programme.js"></script>
+  <script src="js/ticket-open.js"></script>
+  <script src="js/promo.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>
