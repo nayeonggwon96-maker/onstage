@@ -101,21 +101,25 @@
 
 /* rounds */
 .t-feature__rounds { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.t-feature__rounds li { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; font-size: 13px; color: rgba(255,255,255,.7); }
-.t-feature__rounds li b { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: #fff; }
+.t-feature__rounds li { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.7); }
+.t-feature__rounds li b { font-family: var(--font-body, 'Noto Sans KR', sans-serif); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; color: #fff; }
+.t-feature__rounds li span { font-weight: 500; }
 .t-feature__rounds li.is-next b, .t-feature__rounds li.is-next span { color: var(--yellow); }
 .t-feature__rounds li.is-past { opacity: .45; text-decoration: line-through; }
 
 .t-feature__actions { display: flex; align-items: center; gap: 16px; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
+/* bell-only alarm button, top-right of the info column */
 .t-alarm {
-  display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border: none; border-radius: 999px;
-  background: var(--yellow); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
-  transition: background .2s, color .2s, box-shadow .2s;
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: auto; padding: 0;
+  border: none; border-radius: 50%; background: var(--yellow); color: var(--ink); cursor: pointer;
+  transition: background .2s, color .2s, box-shadow .2s, transform .2s;
 }
-.t-alarm:hover { background: #fff; }
+.t-alarm:hover { background: #fff; transform: rotate(-12deg); }
+.t-alarm:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .t-alarm[aria-pressed="true"] { background: transparent; color: var(--yellow); box-shadow: inset 0 0 0 1.5px var(--yellow); }
 .t-alarm[aria-pressed="true"] svg { fill: currentColor; }
-.t-more { padding: 8px 0; border: none; background: none; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--sky); }
+@media (prefers-reduced-motion: reduce) { .t-alarm:hover { transform: none; } }
+.t-more { margin-left: auto; padding: 8px 0; border: none; background: none; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--sky); }
 .t-more:hover { color: var(--sky); }
 
 /* ---------- timeline ---------- */

@@ -86,6 +86,7 @@ window.ONSTAGE_TICKET_OPEN = [
     var label = btn.querySelector('[data-label]');
     if (label) label.textContent = on ? '알림 신청됨' : '오픈 알림 받기';
     btn.setAttribute('aria-label', x.s.title + (on ? ' 오픈 알림 취소' : ' 오픈 알림 받기'));
+    if (btn.hasAttribute('title')) btn.title = on ? '알림 신청됨 · 누르면 취소' : '오픈 알림 받기';
   }
   function toggleAlarm(x) {
     if (alarms[x.s.id]) delete alarms[x.s.id]; else alarms[x.s.id] = 1;
