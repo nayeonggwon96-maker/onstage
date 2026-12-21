@@ -52,7 +52,7 @@
 }
 .cover__poster:hover .cover__plate { transform: translate(26px, 26px); }
 .cover__frame {
-  position: relative; display: block; padding: 12px; background: var(--paper);
+  position: relative; display: block; padding: 12px; background: var(--paper); border: 5px solid #1A1A2E;
   box-shadow: 0 26px 50px rgba(0,0,0,.35);
 }
 .cover__frame img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: opacity .3s, transform .6s cubic-bezier(.2,.8,.2,1); }
@@ -90,7 +90,7 @@
 .featured__title span { color: var(--orange); }
 .featured__lead { margin: 14px 0 28px; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
 
-.featured__index { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.featured__index { list-style: none; margin: 0; padding: 0; }
 .idx-item {
   width: 100%; display: grid; grid-template-columns: 44px 60px minmax(0, 1fr) auto; gap: 14px; align-items: center;
   padding: 13px 10px 13px 0; border: none; border-bottom: 1px solid rgba(33,33,33,.18);
