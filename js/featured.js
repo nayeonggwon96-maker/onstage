@@ -86,6 +86,7 @@
     ui.note.textContent = p.note;
     ui.date.textContent = s.date;
     ui.venue.textContent = s.venue;
+    var book = document.querySelector('[data-cover-book]'); if (book) book.href = 'booking.html?id=' + encodeURIComponent(s.id);
   }
   function select(k) {
     if (k === cur) return;

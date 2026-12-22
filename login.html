@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로그인 — ON·STAGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/intro.css?v=20261222c">
+  <link rel="stylesheet" href="css/footer.css?v=20261222c">
+  <link rel="stylesheet" href="css/pages.css?v=20261222c">
+</head>
+<body class="sub">
+  <header class="intro__header page-head">
+    <a href="index.html" class="intro__logo">ON·STAGE</a>
+    <nav class="intro__nav" aria-label="장르 메뉴">
+      <a href="search.html?genre=뮤지컬">뮤지컬</a>
+      <a href="search.html?genre=연극">연극</a>
+      <a href="search.html?genre=콘서트">콘서트</a>
+      <a href="search.html?genre=클래식·무용">클래식·무용</a>
+      <a href="search.html?genre=전시">전시</a>
+      <a href="search.html?genre=아동·가족">아동·가족</a>
+    </nav>
+    <div class="intro__actions">
+      <a href="search.html" class="icon-btn icon-btn--soft" aria-label="공연 검색">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+      <a href="login.html" class="intro__login" aria-current="page">로그인</a>
+      <a href="booking.html" class="pill-btn">예매하기</a>
+    </div>
+  </header>
+
+  <main class="login" id="main">
+    <section class="login__art" aria-hidden="true">
+      <div class="mono">MEMBERS ROOM — ON·STAGE</div>
+      <div>
+        <div class="login__word">TONIGHT<br>ON <span>STAGE</span></div>
+        <p class="login__copy">로그인하면 관심 공연과 티켓 오픈 알림,<br>받아 둔 쿠폰을 한곳에서 볼 수 있어요.</p>
+      </div>
+      <div class="login__wall" data-wall></div>
+    </section>
+
+    <section class="login__panel">
+      <form class="login__form" novalidate data-login>
+        <div class="page__kicker mono">LOGIN</div>
+        <h1>로그인</h1>
+        <p>ON·STAGE 계정으로 로그인해 주세요.</p>
+
+        <div class="field">
+          <label for="uid">아이디 또는 이메일</label>
+          <input class="input" id="uid" name="uid" type="text" autocomplete="username" placeholder="example@onstage.kr" aria-describedby="uid-err">
+          <span class="field__error" id="uid-err" data-err-uid></span>
+        </div>
+        <div class="field">
+          <label for="pw">비밀번호</label>
+          <div class="pw-wrap">
+            <input class="input" id="pw" name="pw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-describedby="pw-err">
+            <button type="button" class="pw-toggle" aria-pressed="false" data-pw-toggle>보기</button>
+          </div>
+          <span class="field__error" id="pw-err" data-err-pw></span>
+        </div>
+
+        <div class="login__row">
+          <label class="check"><input type="checkbox" name="keep"> 로그인 상태 유지</label>
+          <div class="login__links">
+            <button type="button" class="link-btn" data-todo>아이디 찾기</button>
+            <button type="button" class="link-btn" data-todo>비밀번호 찾기</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-main">로그인</button>
+        <p class="notice" role="status" data-notice hidden></p>
+
+        <div class="or">또는</div>
+        <div class="social">
+          <button type="button" data-todo><span class="social__mark" style="background:#FEE500;color:#191600">K</span>카카오로 시작하기</button>
+          <button type="button" data-todo><span class="social__mark" style="background:#03C75A;color:#fff">N</span>네이버로 시작하기</button>
+          <button type="button" data-todo><span class="social__mark" style="background:#111;color:#fff">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg></span>휴대폰 번호로 시작하기</button>
+        </div>
+        <p class="login__join">아직 회원이 아니신가요? <button type="button" class="link-btn" data-todo>회원가입</button></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="footer">
+    <div class="site-foot__top">
+      <div class="site-foot__card">
+        <a class="site-foot__logo" href="index.html" aria-label="ON·STAGE 메인으로">ON·STAGE</a>
+        <p>오늘 밤의 무대를 가장 먼저.<br>공연 소식과 티켓 오픈 알림을 받아 보세요.</p>
+        <a class="site-foot__btn" href="booking.html">공연 예매하러 가기 <span aria-hidden="true">→</span></a>
+      </div>
+      <nav class="site-foot__cols" aria-label="사이트 메뉴">
+        <div>
+          <h2>공연</h2>
+          <a href="index.html#intro">장르별 랭킹</a>
+          <a href="index.html#featured">이번 시즌 추천</a>
+          <a href="index.html#genres">장르별 둘러보기</a>
+          <a href="index.html#programme">공연 일정</a>
+          <a href="index.html#tickets">티켓 오픈 예정</a>
+        </div>
+        <div>
+          <h2>혜택</h2>
+          <a href="index.html#promo">이벤트·쿠폰</a>
+          <a href="index.html#reviews">관객 평점</a>
+          <a href="#footer">멤버십</a>
+        </div>
+        <div>
+          <h2>고객 안내</h2>
+          <a href="#footer">예매 방법</a>
+          <a href="#footer">취소·환불 규정</a>
+          <a href="#footer">자주 묻는 질문</a>
+          <a href="#footer">1:1 문의</a>
+        </div>
+        <div class="site-foot__cs">
+          <h2>고객센터</h2>
+          <b>1588-0000</b>
+          <p>평일 09:00 – 18:00<br>점심 12:00 – 13:00<br>주말·공휴일 휴무</p>
+        </div>
+      </nav>
+    </div>
+    <div class="site-foot__legal">
+      <span>© 2026 ON·STAGE · 디자인 시안 (고객센터 번호와 운영 시간은 예시예요)</span>
+      <span class="site-foot__links"><a href="#footer">이용약관</a><a href="#footer"><b>개인정보처리방침</b></a><a href="#footer">청소년보호정책</a></span>
+    </div>
+  </footer>
+
+  <script src="js/shows.js?v=20261222c"></script>
+  <script src="js/calendar-shows.js?v=20261222c"></script>
+  <script src="js/pages-common.js?v=20261222c"></script>
+  <script src="js/login.js?v=20261222c"></script>
+</body>
+</html>

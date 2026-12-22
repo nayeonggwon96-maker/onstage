@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="css/intro.css?v=20261221b">
-  <link rel="stylesheet" href="css/featured.css?v=20261221b">
-  <link rel="stylesheet" href="css/genres.css?v=20261221b">
+  <link rel="stylesheet" href="css/intro.css?v=20261222c">
+  <link rel="stylesheet" href="css/featured.css?v=20261222c">
+  <link rel="stylesheet" href="css/genres.css?v=20261222c">
   <link rel="stylesheet" href="css/programme.css?v=20261222b">
   <link rel="stylesheet" href="css/tickets.css?v=20261221b">
   <link rel="stylesheet" href="css/promo.css?v=20261221b">
@@ -57,11 +57,11 @@
         <a href="#kids">아동·가족</a>
       </nav>
       <div class="intro__actions">
-        <button type="button" class="icon-btn icon-btn--soft" aria-label="공연 검색">
+        <a href="search.html" class="icon-btn icon-btn--soft" aria-label="공연 검색">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        </button>
-        <a href="#login" class="intro__login">로그인</a>
-        <a href="#book" class="pill-btn">예매하기</a>
+        </a>
+        <a href="login.html" class="intro__login">로그인</a>
+        <a href="booking.html" class="pill-btn">예매하기</a>
       </div>
     </header>
 
@@ -123,7 +123,7 @@
           <div class="cover__en" data-cover-en></div>
           <p class="cover__note" data-cover-note></p>
           <dl class="cover__facts"><dt>기간</dt><dd data-cover-date></dd><dt>장소</dt><dd data-cover-venue></dd></dl>
-          <div class="cover__actions"><a href="#book" class="cover__book">예매하기</a><button type="button" class="cover__more" data-cover-more>상세 정보</button></div>
+          <div class="cover__actions"><a href="booking.html" class="cover__book" data-cover-book>예매하기</a><button type="button" class="cover__more" data-cover-more>상세 정보</button></div>
         </div>
       </div>
 
@@ -335,7 +335,7 @@
       <div class="site-foot__card">
         <a class="site-foot__logo" href="#intro" aria-label="ON·STAGE 맨 위로">ON·STAGE</a>
         <p>오늘 밤의 무대를 가장 먼저.<br>공연 소식과 티켓 오픈 알림을 받아 보세요.</p>
-        <a class="site-foot__btn" href="#programme">공연 예매하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="site-foot__btn" href="booking.html">공연 예매하러 가기 <span aria-hidden="true">→</span></a>
       </div>
       <nav class="site-foot__cols" aria-label="사이트 메뉴">
         <div>
@@ -392,7 +392,7 @@
         </dl>
         <a class="detail__source" data-d-url href="#" target="_blank" rel="noopener">NOL 티켓에서 공연 정보 보기 ↗</a>
         <div class="detail__actions">
-          <a href="#book" class="pill-btn pill-btn--lg">예매하기</a>
+          <a href="booking.html" class="pill-btn pill-btn--lg" data-d-book>예매하기</a>
           <button type="button" class="icon-btn icon-btn--lg" aria-label="관심 공연에 추가">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg>
           </button>
@@ -407,8 +407,8 @@
   <script src="js/shows.js?v=20261221b"></script>
   <script src="js/intro-gallery.js?v=20261221b"></script>
   <script src="js/marquee.js?v=20261221b"></script>
-  <script src="js/featured.js?v=20261221b"></script>
-  <script src="js/genres.js?v=20261221b"></script>
+  <script src="js/featured.js?v=20261222c"></script>
+  <script src="js/genres.js?v=20261222c"></script>
   <script src="js/calendar-shows.js?v=20261221b"></script>
   <script src="js/programme.js?v=20261221b"></script>
   <script src="js/ticket-open.js?v=20261221b"></script>

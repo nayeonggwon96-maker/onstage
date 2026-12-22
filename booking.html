@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>예매하기 — ON·STAGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/intro.css?v=20261222c">
+  <link rel="stylesheet" href="css/footer.css?v=20261222c">
+  <link rel="stylesheet" href="css/pages.css?v=20261222c">
+</head>
+<body class="sub">
+  <header class="intro__header page-head">
+    <a href="index.html" class="intro__logo">ON·STAGE</a>
+    <nav class="intro__nav" aria-label="장르 메뉴">
+      <a href="search.html?genre=뮤지컬">뮤지컬</a>
+      <a href="search.html?genre=연극">연극</a>
+      <a href="search.html?genre=콘서트">콘서트</a>
+      <a href="search.html?genre=클래식·무용">클래식·무용</a>
+      <a href="search.html?genre=전시">전시</a>
+      <a href="search.html?genre=아동·가족">아동·가족</a>
+    </nav>
+    <div class="intro__actions">
+      <a href="search.html" class="icon-btn icon-btn--soft" aria-label="공연 검색">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+      <a href="login.html" class="intro__login">로그인</a>
+      <a href="booking.html" class="pill-btn" aria-current="page">예매하기</a>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <div class="page__inner">
+      <div class="book-head">
+        <div>
+          <div class="page__kicker mono">BOOKING — 티켓 예매</div>
+          <h1 class="page__title" data-book-title>예매하기</h1>
+        </div>
+        <ol class="steps" aria-label="예매 단계" data-steps>
+          <li><button type="button" data-go="1">공연 선택</button></li>
+          <li><button type="button" data-go="2">날짜·회차</button></li>
+          <li><button type="button" data-go="3">좌석 선택</button></li>
+          <li><button type="button" data-go="4">결제</button></li>
+        </ol>
+      </div>
+
+      <div class="book" data-book>
+        <div class="book__main">
+          <!-- 1. show -->
+          <section class="book__step" data-step="1" aria-labelledby="s1-title">
+            <div class="book__h"><h2 id="s1-title">어떤 공연을 볼까요?</h2><span data-pick-count></span></div>
+            <div class="pick-tools">
+              <label class="sr-only" for="pick-q">공연 이름으로 찾기</label>
+              <input class="input" id="pick-q" type="search" placeholder="공연 이름으로 찾기" autocomplete="off" data-pick-q>
+              <div class="search-filters" style="margin:0" role="group" aria-label="장르로 좁히기" data-pick-genres></div>
+            </div>
+            <ul class="picks" data-picks></ul>
+          </section>
+
+          <!-- 2. date + time -->
+          <section class="book__step" data-step="2" aria-labelledby="s2-title" hidden>
+            <div class="book__h"><h2 id="s2-title">관람할 날짜와 회차를 골라 주세요</h2><span data-run></span></div>
+            <div class="when">
+              <div>
+                <div class="bcal__head">
+                  <div class="bcal__month" aria-live="polite" data-bcal-month></div>
+                  <div class="bcal__navs">
+                    <button type="button" class="bcal__nav" aria-label="이전 달" data-bcal-prev><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <button type="button" class="bcal__nav" aria-label="다음 달" data-bcal-next><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                  </div>
+                </div>
+                <div class="bcal__dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+                <div class="bcal__grid" data-bcal-grid></div>
+                <p class="bcal__legend" data-bcal-legend></p>
+              </div>
+              <div>
+                <div class="field__label" style="margin-bottom:12px" data-time-label>회차</div>
+                <div class="times" data-times></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. seats -->
+          <section class="book__step" data-step="3" aria-labelledby="s3-title" hidden>
+            <div class="book__h"><h2 id="s3-title" data-s3-title>좌석 등급과 매수를 골라 주세요</h2><span>한 번에 최대 4매</span></div>
+            <div class="stage-map" aria-hidden="true" data-stage-map>
+              <div class="stage-map__stage">STAGE</div>
+              <div class="stage-map__rows" data-stage-rows></div>
+            </div>
+            <div class="grades" data-grades></div>
+            <p class="limit-note" data-limit-note>좌석은 선택한 등급 안에서 가장 좋은 자리로 자동 배정돼요.</p>
+          </section>
+
+          <!-- 4. pay -->
+          <section class="book__step" data-step="4" aria-labelledby="s4-title" hidden>
+            <div class="book__h"><h2 id="s4-title">예매자 정보와 결제 수단</h2><span>* 필수 입력</span></div>
+            <form class="pay-grid" novalidate data-pay-form>
+              <div class="field">
+                <label for="p-name">이름 *</label>
+                <input class="input" id="p-name" autocomplete="name" placeholder="홍길동" data-p-name aria-describedby="p-name-err">
+                <span class="field__error" id="p-name-err"></span>
+              </div>
+              <div class="field">
+                <label for="p-tel">휴대폰 번호 *</label>
+                <input class="input" id="p-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" data-p-tel aria-describedby="p-tel-err">
+                <span class="field__error" id="p-tel-err"></span>
+              </div>
+              <div class="field field--wide">
+                <label for="p-mail">이메일</label>
+                <input class="input" id="p-mail" type="email" autocomplete="email" placeholder="예매 내역을 받을 이메일 (선택)">
+              </div>
+            </form>
+
+            <h3 class="book__sub">할인 쿠폰</h3>
+            <div class="coupons" role="radiogroup" aria-label="할인 쿠폰" data-coupons></div>
+
+            <h3 class="book__sub">결제 수단</h3>
+            <div class="methods" role="radiogroup" aria-label="결제 수단">
+              <label class="method"><input type="radio" name="method" value="card" checked><span>신용·체크카드<small>모든 카드 · 할부 가능</small></span></label>
+              <label class="method"><input type="radio" name="method" value="easy"><span>간편결제<small>등록한 카드로 바로</small></span></label>
+              <label class="method"><input type="radio" name="method" value="bank"><span>무통장입금<small>예매 다음 날 23:59까지</small></span></label>
+            </div>
+
+            <div class="agree">
+              <label class="check"><input type="checkbox" data-agree> 예매 및 취소 규정을 확인했고 동의합니다 (필수)</label>
+              <ul>
+                <li>관람일 10일 전까지 취소하면 수수료 없이 환불돼요.</li>
+                <li>관람일 9일 전부터 1일 전까지는 티켓 금액의 10~30%가 취소 수수료로 빠져요.</li>
+                <li>관람 당일에는 취소할 수 없어요.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- done -->
+          <section class="done" data-done hidden aria-labelledby="done-title" tabindex="-1">
+            <span class="done__mark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h2 id="done-title">예매가 완료됐어요</h2>
+            <p>예매 내역은 입력한 휴대폰 번호로 문자로 보내 드려요. (시안이라 실제로 발송되지는 않아요)</p>
+            <div class="done__ticket" data-done-ticket></div>
+            <div class="done__actions">
+              <a class="btn-ghost" href="index.html">메인으로</a>
+              <a class="btn-main btn-main--yellow" href="booking.html">다른 공연 예매하기</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- summary -->
+        <aside class="sum" aria-label="예매 정보" data-sum>
+          <div data-sum-show><p class="sum__empty">공연을 고르면 여기에 예매 정보가 정리돼요.</p></div>
+          <dl class="sum__list">
+            <dt>관람일</dt><dd data-sum-date>—</dd>
+            <dt>회차</dt><dd data-sum-time>—</dd>
+            <dt>좌석</dt><dd data-sum-seats>—</dd>
+          </dl>
+          <dl class="sum__money">
+            <dt>티켓 금액</dt><dd data-sum-price>0원</dd>
+            <dt>예매 수수료</dt><dd data-sum-fee>0원</dd>
+            <dt>쿠폰 할인</dt><dd class="is-minus" data-sum-coupon>0원</dd>
+          </dl>
+          <div class="sum__total"><span>총 결제 금액</span><b data-sum-total>0원</b></div>
+          <div class="sum__actions">
+            <button type="button" class="btn-ghost" data-prev>이전</button>
+            <button type="button" class="btn-main" data-next>다음</button>
+          </div>
+          <p class="sum__hint" aria-live="polite" data-hint></p>
+        </aside>
+      </div>
+      <p class="page__note" style="margin-top:40px">디자인 시안이에요. 가격·회차·잔여석은 예시이며 실제 결제는 이뤄지지 않아요.</p>
+    </div>
+  </main>
+
+  <footer class="site-foot" id="footer">
+    <div class="site-foot__top">
+      <div class="site-foot__card">
+        <a class="site-foot__logo" href="index.html" aria-label="ON·STAGE 메인으로">ON·STAGE</a>
+        <p>오늘 밤의 무대를 가장 먼저.<br>공연 소식과 티켓 오픈 알림을 받아 보세요.</p>
+        <a class="site-foot__btn" href="booking.html">공연 예매하러 가기 <span aria-hidden="true">→</span></a>
+      </div>
+      <nav class="site-foot__cols" aria-label="사이트 메뉴">
+        <div>
+          <h2>공연</h2>
+          <a href="index.html#intro">장르별 랭킹</a>
+          <a href="index.html#featured">이번 시즌 추천</a>
+          <a href="index.html#genres">장르별 둘러보기</a>
+          <a href="index.html#programme">공연 일정</a>
+          <a href="index.html#tickets">티켓 오픈 예정</a>
+        </div>
+        <div>
+          <h2>혜택</h2>
+          <a href="index.html#promo">이벤트·쿠폰</a>
+          <a href="index.html#reviews">관객 평점</a>
+          <a href="#footer">멤버십</a>
+        </div>
+        <div>
+          <h2>고객 안내</h2>
+          <a href="#footer">예매 방법</a>
+          <a href="#footer">취소·환불 규정</a>
+          <a href="#footer">자주 묻는 질문</a>
+          <a href="#footer">1:1 문의</a>
+        </div>
+        <div class="site-foot__cs">
+          <h2>고객센터</h2>
+          <b>1588-0000</b>
+          <p>평일 09:00 – 18:00<br>점심 12:00 – 13:00<br>주말·공휴일 휴무</p>
+        </div>
+      </nav>
+    </div>
+    <div class="site-foot__legal">
+      <span>© 2026 ON·STAGE · 디자인 시안 (고객센터 번호와 운영 시간은 예시예요)</span>
+      <span class="site-foot__links"><a href="#footer">이용약관</a><a href="#footer"><b>개인정보처리방침</b></a><a href="#footer">청소년보호정책</a></span>
+    </div>
+  </footer>
+
+  <script src="js/shows.js?v=20261222c"></script>
+  <script src="js/calendar-shows.js?v=20261222c"></script>
+  <script src="js/pages-common.js?v=20261222c"></script>
+  <script src="js/booking.js?v=20261222c"></script>
+</body>
+</html>

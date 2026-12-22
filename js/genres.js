@@ -51,7 +51,7 @@
           '<div class="g-show__meta mono"><b>RANK ' + s.rank + '</b><span>' + esc(s.en) + '</span></div>' +
           '<h4 class="g-show__title">' + esc(s.title) + '</h4>' +
           '<div class="g-show__facts">' + esc(s.date) + '<br>' + esc(s.venue) + '</div>' +
-          '<div class="g-show__actions"><a class="g-show__book" href="#book">예매하기</a><button type="button" class="g-show__more" data-i="' + x.i + '">상세</button></div>' +
+          '<div class="g-show__actions"><a class="g-show__book" href="booking.html?id=' + encodeURIComponent(s.id) + '">예매하기</a><button type="button" class="g-show__more" data-i="' + x.i + '">상세</button></div>' +
         '</div>';
       }).join('') + '</div></article>';
   });

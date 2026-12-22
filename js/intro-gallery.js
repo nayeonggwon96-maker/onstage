@@ -246,6 +246,7 @@
     d$('[data-d-date]').textContent = s.date;
     d$('[data-d-venue]').textContent = s.venue;
     d$('[data-d-url]').href = 'https://nol.yanolja.com/ticket/products/' + s.id;
+    var book = d$('[data-d-book]'); if (book) book.href = 'booking.html?id=' + encodeURIComponent(s.id);
     detail.hidden = false;
     d$('[data-close]').focus();
   }
