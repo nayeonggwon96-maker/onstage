@@ -556,13 +556,12 @@ mark { background: var(--yellow); color: inherit; padding: 0 1px; }
 .me-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
 .me-side { position: sticky; top: 88px; padding: 28px 24px; border-radius: 24px; background: #fff; }
 .me-side__hi { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.2; word-break: break-all; }
-.me-side__mail { margin-top: 4px; font-size: 12px; color: var(--ink-soft); word-break: break-all; }
+.me-side__mail { margin-top: 9px; font-size: 12px; color: var(--ink-soft); word-break: break-all; }
 .me-side__tier {
-  display: inline-block; margin-top: 22px; padding: 5px 12px; border-radius: 999px; background: var(--orange);
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: #fff; text-decoration: none;
-  transition: background .2s;
+  display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 999px; background: var(--paper);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--ink); text-decoration: none;
 }
-.me-side__tier:hover { background: var(--ink); color: #fff; }
+.me-side__tier:hover { background: var(--yellow); color: var(--ink); }
 .me-side__menu { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(26,26,33,.12); display: grid; gap: 2px; }
 .me-side__menu button {
   width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 14px;
