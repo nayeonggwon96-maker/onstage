@@ -27,6 +27,34 @@
     addBooking: function (b) { var all = S.bookings(); all.unshift(b); write('onstage-bookings', all); },
     cancelBooking: function (no) { write('onstage-bookings', S.bookings().filter(function (b) { return b.no !== no; })); },
 
+    // accounts made on signup.html (no passwords kept), for 아이디·비밀번호 찾기
+    accounts: function () { return read('onstage-accounts', []); },
+    addAccount: function (a) { var all = S.accounts().filter(function (x) { return x.email !== a.email; }); all.push(a); write('onstage-accounts', all); },
+
+    // reviews: { bookingNo: { id, rating, text, name, at } } · 1,000P per review
+    reviews: function () { return read('onstage-reviews', {}); },
+    saveReview: function (no, r) {
+      var all = S.reviews(), isNew = !all[no];
+      all[no] = r; write('onstage-reviews', all);
+      if (isNew) write('onstage-points', S.points() + 1000);
+      return isNew;
+    },
+    reviewsFor: function (id) {
+      var all = S.reviews();
+      return Object.keys(all).map(function (k) { return all[k]; }).filter(function (r) { return r.id === id; })
+        .sort(function (a, b) { return b.at - a.at; });
+    },
+    points: function () { return read('onstage-points', 0); },
+
+    // membership tier from bookings kept (예시 기준: 3 · 8 · 15편)
+    tier: function () {
+      var n = S.bookings().length;
+      var T = [{ n: 'WELCOME', min: 0 }, { n: 'SILVER', min: 3 }, { n: 'GOLD', min: 8 }, { n: 'VIP', min: 15 }];
+      var cur = T[0], next = null;
+      T.forEach(function (t, i) { if (n >= t.min) { cur = t; next = T[i + 1] || null; } });
+      return { name: cur.n, count: n, next: next ? next.n : '', left: next ? next.min - n : 0 };
+    },
+
     coupons: function () { return read('onstage-coupons', {}); },
     alarms: function () { return read('onstage-open-alarms', {}); },
     setAlarms: function (a) { write('onstage-open-alarms', a); }

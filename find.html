@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아이디·비밀번호 찾기 — ON·STAGE</title>
+  <meta name="description" content="ON·STAGE 아이디·비밀번호 찾기.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ON·STAGE">
+  <meta property="og:title" content="아이디·비밀번호 찾기 — ON·STAGE">
+  <meta property="og:description" content="ON·STAGE 아이디·비밀번호 찾기.">
+  <meta property="og:url" content="https://nayeonggwon96-maker.github.io/onstage/find.html">
+  <meta property="og:image" content="https://nayeonggwon96-maker.github.io/onstage/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/intro.css?v=20261222u">
+  <link rel="stylesheet" href="css/pages.css?v=20261222u">
+</head>
+<body class="sub">
+  <header class="intro__header page-head">
+    <a href="index.html" class="intro__logo">ON·STAGE</a>
+    <nav class="intro__nav" aria-label="장르 메뉴">
+      <a href="search.html?genre=뮤지컬">뮤지컬</a>
+      <a href="search.html?genre=연극">연극</a>
+      <a href="search.html?genre=콘서트">콘서트</a>
+      <a href="search.html?genre=클래식·무용">클래식·무용</a>
+      <a href="search.html?genre=전시">전시</a>
+      <a href="search.html?genre=아동·가족">아동·가족</a>
+    </nav>
+    <div class="intro__actions">
+      <a href="search.html" class="icon-btn icon-btn--soft" aria-label="공연 검색">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+      <a href="login.html" class="intro__login">로그인</a>
+      <a href="booking.html" class="pill-btn">예매하기</a>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <div class="signup">
+      <div class="page__kicker mono">FIND — 계정 찾기</div>
+      <h1>아이디·비밀번호 찾기</h1>
+      <div class="tabs" role="tablist" aria-label="찾기 메뉴" style="margin-top:8px">
+        <button type="button" class="tab" role="tab" data-tab="id" aria-controls="p-id">아이디 찾기</button>
+        <button type="button" class="tab" role="tab" data-tab="pw" aria-controls="p-pw">비밀번호 찾기</button>
+      </div>
+
+      <section class="panel" role="tabpanel" id="p-id" data-panel="id">
+        <form class="signup" style="max-width:none" novalidate data-find="id">
+          <p>가입할 때 적은 이름과 휴대폰 번호를 입력해 주세요.</p>
+          <div class="field">
+            <label for="fi-name">이름</label>
+            <input class="input" id="fi-name" autocomplete="name" placeholder="홍길동" aria-describedby="fi-name-err">
+            <span class="field__error" id="fi-name-err"></span>
+          </div>
+          <div class="field">
+            <label for="fi-tel">휴대폰 번호</label>
+            <input class="input" id="fi-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" data-tel aria-describedby="fi-tel-err">
+            <span class="field__error" id="fi-tel-err"></span>
+          </div>
+          <button type="submit" class="btn-main">아이디 찾기</button>
+          <p class="notice" role="status" data-result hidden></p>
+        </form>
+      </section>
+
+      <section class="panel" role="tabpanel" id="p-pw" data-panel="pw" hidden>
+        <form class="signup" style="max-width:none" novalidate data-find="pw">
+          <p>아이디(이메일)와 이름을 입력하면 비밀번호를 새로 만들 수 있는 링크를 보내 드려요.</p>
+          <div class="field">
+            <label for="fp-email">아이디 (이메일)</label>
+            <input class="input" id="fp-email" type="email" autocomplete="email" placeholder="example@onstage.kr" aria-describedby="fp-email-err">
+            <span class="field__error" id="fp-email-err"></span>
+          </div>
+          <div class="field">
+            <label for="fp-name">이름</label>
+            <input class="input" id="fp-name" autocomplete="name" placeholder="홍길동" aria-describedby="fp-name-err">
+            <span class="field__error" id="fp-name-err"></span>
+          </div>
+          <button type="submit" class="btn-main">재설정 링크 받기</button>
+          <p class="notice" role="status" data-result hidden></p>
+        </form>
+      </section>
+
+      <p class="login__join"><a class="link-btn" href="login.html">로그인으로 돌아가기</a> · <a class="link-btn" href="signup.html">회원가입</a></p>
+      <p class="page__note" style="text-align:center">시안이라 이 브라우저에서 가입한 계정만 찾을 수 있고, 실제로 메일이 가지는 않아요.</p>
+    </div>
+  </main>
+
+  <script src="js/store.js?v=20261222u"></script>
+  <script src="js/shows.js?v=20261222u"></script>
+  <script src="js/calendar-shows.js?v=20261222u"></script>
+  <script src="js/pages-common.js?v=20261222u"></script>
+  <script src="js/find.js?v=20261222u"></script>
+  <script src="js/quick-search.js?v=20261222u"></script>
+</body>
+</html>

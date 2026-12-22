@@ -14,6 +14,8 @@
   var st = P.status(s);
   var prices = (window.ONSTAGE_PRICES || {})[s.id] || [];
   var rate = (window.ONSTAGE_RATINGS || []).filter(function (r) { return r.id === s.id; })[0];
+  var info = (window.ONSTAGE_INFO || {})[s.id] || ['', '', []];
+  var S = window.ONSTAGE_STORE, mine = S ? S.reviewsFor(s.id) : [];
   var canBook = !st.ended && prices.length;
   var nol = 'https://nol.yanolja.com/ticket/products/' + s.id;
   var map = 'https://map.naver.com/p/search/' + encodeURIComponent(s.venue);
@@ -43,6 +45,8 @@
           '<dt>기간</dt><dd>' + P.esc(s.date) + '</dd>' +
           '<dt>장소</dt><dd>' + P.esc(s.venue) + '<a href="' + map + '" target="_blank" rel="noopener">지도 보기 ↗</a></dd>' +
           '<dt>장르</dt><dd>' + P.esc(s.genre) + '</dd>' +
+          (info[0] ? '<dt>관람 시간</dt><dd>' + P.esc(info[0]) + '</dd>' : '') +
+          (info[1] ? '<dt>관람 등급</dt><dd>' + P.esc(info[1]) + '</dd>' : '') +
           (rate ? '<dt>평점</dt><dd><span class="sd__stars" aria-hidden="true">' + stars(rate.rating) + '</span> ' + rate.rating.toFixed(1) + ' · 후기 ' + rate.count.toLocaleString('ko-KR') + '개</dd>' : '') +
         '</dl>' +
         '<div class="sd__actions">' +
@@ -52,12 +56,19 @@
             '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg></button>' +
         '</div>' +
         '<section class="sd__sec"><h2>좌석 가격</h2>' + priceHtml + '</section>' +
-        '<section class="sd__sec"><h2>관람 후기</h2>' +
+        '<section class="sd__sec"><h2>NOL 티켓 예매자 평점</h2>' +
           (rate
             ? '<div class="review-box"><b>' + rate.rating.toFixed(1) + '</b><p>예매자 평균 평점<br>후기 ' + rate.count.toLocaleString('ko-KR') + '개 (NOL 티켓, 2026.12.21 기준)</p><a href="' + nol + '#review" target="_blank" rel="noopener">후기 읽기 ↗</a></div>'
             : '<p class="sd__note">아직 모인 평점이 없어요. <a href="' + nol + '#review" target="_blank" rel="noopener">NOL 티켓에서 후기 보기 ↗</a></p>') +
         '</section>' +
-        '<section class="sd__sec"><h2>공연 정보</h2><p class="sd__note">출연진, 관람 시간, 관람 등급 같은 자세한 정보는 <a href="' + nol + '" target="_blank" rel="noopener">NOL 티켓 공연 페이지 ↗</a>에서 확인해 주세요.</p></section>' +
+        (info[2].length ? '<section class="sd__sec"><h2>출연</h2><ul class="cast">' + info[2].map(function (n) { return '<li>' + P.esc(n) + '</li>'; }).join('') + '</ul>' +
+          '<p class="sd__note">NOL 티켓에 나온 순서대로 최대 6명이에요. 회차별 캐스팅은 <a href="' + nol + '" target="_blank" rel="noopener">NOL 티켓 ↗</a>에서 확인해 주세요.</p></section>' : '') +
+        '<section class="sd__sec"><h2>ON·STAGE 관객 후기 <span class="sd__count">' + mine.length + '</span></h2>' +
+          (mine.length ? '<ul class="rv-list">' + mine.map(function (r) {
+            return '<li class="rv"><div class="rv__top"><span class="sd__stars" aria-label="별점 ' + r.rating + '점">' + stars(r.rating) + '</span><b>' + P.esc(r.name) + '</b><small>' + new Date(r.at).toLocaleDateString('ko-KR') + '</small></div><p>' + P.esc(r.text) + '</p></li>';
+          }).join('') + '</ul>'
+          : '<p class="sd__note">아직 남겨진 후기가 없어요. 예매한 공연은 마이페이지 &gt; 예매 내역에서 후기를 쓸 수 있어요.</p>') +
+        '</section>' +
       '</div>' +
     '</div>';
 

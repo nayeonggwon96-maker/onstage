@@ -48,7 +48,10 @@
     $('[data-terms-err]').textContent = need.length ? '필수 약관에 동의해 주세요.' : '';
     if (bad) { bad.focus(); return; }
     if (need.length) { need[0].focus(); return; }
-    if (window.ONSTAGE_STORE) window.ONSTAGE_STORE.signIn({ name: f.name.value.trim(), email: f.email.value.trim() });
+    if (window.ONSTAGE_STORE) {
+      window.ONSTAGE_STORE.addAccount({ email: f.email.value.trim(), name: f.name.value.trim(), tel: f.tel.value });
+      window.ONSTAGE_STORE.signIn({ name: f.name.value.trim(), email: f.email.value.trim() });
+    }
     form.hidden = true;
     var done = $('[data-signup-done]');
     done.querySelector('[data-name]').textContent = f.name.value.trim();

@@ -274,7 +274,7 @@ mark { background: var(--yellow); color: inherit; padding: 0 1px; }
 /* step 2: date + time */
 .when { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; }
 .bcal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.bcal__month { font-family: var(--font-grotesk); font-weight: 500; font-size: 28px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.bcal__month { font-family: var(--font-grotesk); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .bcal__navs { display: flex; gap: 4px; }
 .bcal__nav {
   width: 36px; height: 36px; border: 1.5px solid var(--ink); border-radius: 50%; background: none; color: var(--ink);
@@ -630,3 +630,31 @@ mark { background: var(--yellow); color: inherit; padding: 0 1px; }
   .how, .tiers { grid-template-columns: 1fr; }
   .signup .row2 { grid-template-columns: 1fr; }
 }
+
+/* show: cast, local reviews */
+.cast { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cast li { padding: 8px 14px; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; }
+.sd__count { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--yellow); font-family: var(--font-grotesk); font-size: 13px; vertical-align: 2px; }
+.rv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rv { padding: 16px 20px; border-radius: 16px; background: #fff; }
+.rv__top { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.rv__top small { margin-left: auto; color: var(--ink-soft); }
+.rv p { margin: 8px 0 0; font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+
+/* my page: review form under a booking */
+.bk-wrap { display: grid; gap: 0; }
+.rv-form { margin: -8px 0 0; padding: 22px 20px 18px; border-radius: 0 0 20px 20px; background: var(--paper); display: grid; gap: 12px; }
+.rv-form[hidden] { display: none; }
+.stars-in { display: flex; gap: 4px; border: none; margin: 0; padding: 0; }
+.stars-in legend { margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+.stars-in label { cursor: pointer; font-size: 28px; line-height: 1; color: var(--warm-grey); }
+.stars-in input { position: absolute; opacity: 0; }
+.stars-in label.is-on { color: var(--orange); }
+.stars-in input:focus-visible + span { outline: 2px solid var(--sky-ink); outline-offset: 2px; border-radius: 4px; }
+.rv-form textarea.input { min-height: 110px; padding: 14px 16px; resize: vertical; line-height: 1.6; }
+.rv-form__row { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.rv-done { font-size: 12px; font-weight: 700; color: var(--sky-ink); }
+.me-side__tier small { margin-left: 6px; opacity: .7; }
+.me-side__next { margin-top: 10px; font-size: 12px; color: var(--ink-soft); }
+.me-side__pts { display: flex; justify-content: space-between; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--paper); font-size: 13px; }
+.me-side__pts b { font-family: var(--font-grotesk); font-weight: 800; }

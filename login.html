@@ -4,11 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>로그인 — ON·STAGE</title>
+  <meta name="description" content="ON·STAGE에 로그인하고 관심 공연, 티켓 오픈 알림, 쿠폰을 한곳에서 보세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ON·STAGE">
+  <meta property="og:title" content="로그인 — ON·STAGE">
+  <meta property="og:description" content="ON·STAGE에 로그인하고 관심 공연, 티켓 오픈 알림, 쿠폰을 한곳에서 보세요.">
+  <meta property="og:url" content="https://nayeonggwon96-maker.github.io/onstage/login.html">
+  <meta property="og:image" content="https://nayeonggwon96-maker.github.io/onstage/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="css/intro.css?v=20261222r">
-  <link rel="stylesheet" href="css/pages.css?v=20261222i">
+  <link rel="stylesheet" href="css/intro.css?v=20261222u">
+  <link rel="stylesheet" href="css/pages.css?v=20261222u">
 </head>
 <body class="sub">
   <header class="intro__header page-head">
@@ -63,8 +74,8 @@
         <div class="login__row">
           <label class="check"><input type="checkbox" name="keep"> 로그인 상태 유지</label>
           <div class="login__links">
-            <button type="button" class="link-btn" data-todo>아이디 찾기</button>
-            <button type="button" class="link-btn" data-todo>비밀번호 찾기</button>
+            <a class="link-btn" href="find.html#id">아이디 찾기</a>
+            <a class="link-btn" href="find.html#pw">비밀번호 찾기</a>
           </div>
         </div>
 
@@ -73,13 +84,13 @@
 
         <div class="or">SNS 계정으로 로그인</div>
         <div class="sns">
-          <button type="button" class="sns__btn sns__btn--naver" aria-label="네이버로 로그인" data-todo>
+          <button type="button" class="sns__btn sns__btn--naver" aria-label="네이버로 로그인" data-sns="네이버">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.27 12.84 7.38 0H0v24h7.73V11.16L16.62 24H24V0h-7.73z"/></svg>
           </button>
-          <button type="button" class="sns__btn sns__btn--kakao" aria-label="카카오로 로그인" data-todo>
+          <button type="button" class="sns__btn sns__btn--kakao" aria-label="카카오로 로그인" data-sns="카카오">
             <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.86 5.33 4.66 6.75l-.95 3.48c-.08.3.26.54.52.37l4.15-2.75c.53.06 1.07.1 1.62.1 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
           </button>
-          <button type="button" class="sns__btn sns__btn--google" aria-label="구글로 로그인" data-todo>
+          <button type="button" class="sns__btn sns__btn--google" aria-label="구글로 로그인" data-sns="구글">
             <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
           </button>
         </div>
@@ -89,11 +100,11 @@
   </main>
 
 
-  <script src="js/store.js?v=20261222j"></script>
-  <script src="js/shows.js?v=20261222i"></script>
-  <script src="js/calendar-shows.js?v=20261222i"></script>
-  <script src="js/pages-common.js?v=20261222k"></script>
-  <script src="js/login.js?v=20261222i"></script>
-  <script src="js/quick-search.js?v=20261222r"></script>
+  <script src="js/store.js?v=20261222u"></script>
+  <script src="js/shows.js?v=20261222u"></script>
+  <script src="js/calendar-shows.js?v=20261222u"></script>
+  <script src="js/pages-common.js?v=20261222u"></script>
+  <script src="js/login.js?v=20261222u"></script>
+  <script src="js/quick-search.js?v=20261222u"></script>
 </body>
 </html>

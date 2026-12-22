@@ -134,7 +134,7 @@
   function renderCal() {
     var s = st.show, o = openRange(s);
     var y = view.getFullYear(), m = view.getMonth();
-    $('[data-bcal-month]').textContent = y + '. ' + pad(m + 1);
+    $('[data-bcal-month]').textContent = y + '.' + pad(m + 1);
     $('[data-run]').textContent = s.date + ' · ' + s.venue;
     $('[data-bcal-prev]').disabled = new Date(y, m, 1) <= new Date(o.first.getFullYear(), o.first.getMonth(), 1);
     $('[data-bcal-next]').disabled = new Date(y, m + 1, 1) > o.last;

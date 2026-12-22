@@ -50,9 +50,14 @@
     setTimeout(function () { location.href = next && /^[a-z]+\.html/.test(next) ? next : 'mypage.html'; }, 900);
   });
 
-  [].forEach.call(document.querySelectorAll('[data-todo]'), function (b) {
+  // SNS: no real sign-in in a mock, so it signs in straight away as that account
+  [].forEach.call(document.querySelectorAll('[data-sns]'), function (b) {
     b.addEventListener('click', function () {
-      say('‘' + (b.getAttribute('aria-label') || b.textContent.trim()) + '’ 화면은 아직 준비 중이에요.');
+      var via = b.getAttribute('data-sns');
+      if (window.ONSTAGE_STORE) window.ONSTAGE_STORE.signIn({ name: via + ' 회원', email: '', via: via });
+      say(via + ' 계정으로 로그인했어요. 마이페이지로 이동할게요. (시안이라 실제 ' + via + ' 연결은 없어요)', true);
+      var next = P.param('next');
+      setTimeout(function () { location.href = next && /^[a-z]+\.html/.test(next) ? next : 'mypage.html'; }, 900);
     });
   });
 })();

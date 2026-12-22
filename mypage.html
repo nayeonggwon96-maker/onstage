@@ -4,11 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>마이페이지 — ON·STAGE</title>
+  <meta name="description" content="예매 내역, 관심 공연, 쿠폰, 티켓 오픈 알림을 모아 보는 ON·STAGE 마이페이지.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ON·STAGE">
+  <meta property="og:title" content="마이페이지 — ON·STAGE">
+  <meta property="og:description" content="예매 내역, 관심 공연, 쿠폰, 티켓 오픈 알림을 모아 보는 ON·STAGE 마이페이지.">
+  <meta property="og:url" content="https://nayeonggwon96-maker.github.io/onstage/mypage.html">
+  <meta property="og:image" content="https://nayeonggwon96-maker.github.io/onstage/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="css/intro.css?v=20261222r">
-  <link rel="stylesheet" href="css/pages.css?v=20261222n">
+  <link rel="stylesheet" href="css/intro.css?v=20261222u">
+  <link rel="stylesheet" href="css/pages.css?v=20261222u">
 </head>
 <body class="sub">
   <header class="intro__header page-head">
@@ -38,7 +49,9 @@
         <aside class="me-side" aria-label="내 정보와 메뉴">
           <div class="me-side__hi"><span data-me-name></span>님</div>
           <div class="me-side__mail" data-me-mail></div>
-          <a class="me-side__tier" href="membership.html">WELCOME 등급</a>
+          <a class="me-side__tier" href="membership.html" data-tier>WELCOME 등급</a>
+          <div class="me-side__next" data-next></div>
+          <div class="me-side__pts"><span>포인트</span><b data-points>0P</b></div>
           <div class="me-side__menu" role="tablist" aria-label="마이페이지 메뉴" aria-orientation="vertical">
             <button type="button" role="tab" data-tab="bookings" aria-controls="p-bookings">예매 내역 <em>0</em></button>
             <button type="button" role="tab" data-tab="likes" aria-controls="p-likes">관심 공연 <em>0</em></button>
@@ -59,12 +72,12 @@
     </div>
   </main>
 
-  <script src="js/store.js?v=20261222j"></script>
-  <script src="js/shows.js?v=20261222i"></script>
-  <script src="js/calendar-shows.js?v=20261222i"></script>
-  <script src="js/ticket-open.js?v=20261222i"></script>
-  <script src="js/pages-common.js?v=20261222k"></script>
-  <script src="js/mypage.js?v=20261222k"></script>
-  <script src="js/quick-search.js?v=20261222r"></script>
+  <script src="js/store.js?v=20261222u"></script>
+  <script src="js/shows.js?v=20261222u"></script>
+  <script src="js/calendar-shows.js?v=20261222u"></script>
+  <script src="js/ticket-open.js?v=20261222u"></script>
+  <script src="js/pages-common.js?v=20261222u"></script>
+  <script src="js/mypage.js?v=20261222u"></script>
+  <script src="js/quick-search.js?v=20261222u"></script>
 </body>
 </html>

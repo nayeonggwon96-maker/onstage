@@ -30,6 +30,10 @@
     var cpCount = COUPONS.filter(function (c) { return coupons[c.id]; }).length;
 
     $('[data-me-name]').textContent = user.name;
+    var tier = S.tier(), reviews = S.reviews();
+    $('[data-tier]').textContent = tier.name + ' 등급';
+    $('[data-next]').textContent = tier.next ? tier.next + '까지 예매 ' + tier.left + '편 남았어요' : '가장 높은 등급이에요';
+    $('[data-points]').textContent = S.points().toLocaleString('ko-KR') + 'P';
     $('[data-me-mail]').textContent = user.email || '이메일을 등록하지 않았어요';
     [['bookings', bookings.length], ['likes', likeIds.length], ['coupons', cpCount], ['alarms', alarmIds.length]].forEach(function (x) {
       $('[data-tab="' + x[0] + '"] em').textContent = x[1];
@@ -38,12 +42,23 @@
     // 예매 내역
     $('[data-panel="bookings"]').innerHTML = bookings.length ? '<ul class="bk-list">' + bookings.map(function (b) {
       var s = P.find(b.id), past = P.parseDate(b.date) < P.today;
-      return '<li class="bk' + (past ? ' bk--past' : '') + '">' + poster(s) +
+      var rv = reviews[b.no];
+      return '<li class="bk-wrap"><div class="bk' + (past ? ' bk--past' : '') + '">' + poster(s) +
         '<div><div class="bk__no">예매번호 ' + P.esc(b.no) + (past ? ' · 관람 완료' : '') + '</div>' +
         '<h3 class="bk__title"><a href="show.html?id=' + encodeURIComponent(b.id) + '">' + P.esc(s ? s.title : b.id) + '</a></h3>' +
         '<p class="bk__info">' + P.esc(b.date) + ' ' + P.esc(b.time) + ' · ' + P.esc(s ? s.venue : '') + '<br>' + P.esc(b.seats) + '</p></div>' +
         '<div class="bk__side"><b>' + P.won(b.total) + '</b>' +
-          (past ? '' : '<button type="button" class="small-btn small-btn--danger" data-cancel="' + P.esc(b.no) + '">예매 취소</button>') + '</div></li>';
+          (past ? '<button type="button" class="small-btn" data-write="' + P.esc(b.no) + '" aria-expanded="false">' + (rv ? '후기 고치기' : '후기 쓰기') + '</button>' : '') +
+          (rv ? '<span class="rv-done">후기 작성 완료 ★' + rv.rating + '</span>' : '') +
+          (past ? '' : '<button type="button" class="small-btn small-btn--danger" data-cancel="' + P.esc(b.no) + '">예매 취소</button>') + '</div></div>' +
+        (past ? '<form class="rv-form" data-rv="' + P.esc(b.no) + '" hidden novalidate>' +
+          '<fieldset class="stars-in"><legend>별점</legend>' + [1, 2, 3, 4, 5].map(function (n) {
+            return '<label class="' + (rv && rv.rating >= n ? 'is-on' : '') + '"><input type="radio" name="r-' + P.esc(b.no) + '" value="' + n + '"' + (rv && rv.rating === n ? ' checked' : '') + '><span aria-label="' + n + '점">★</span></label>';
+          }).join('') + '</fieldset>' +
+          '<label class="sr-only" for="t-' + P.esc(b.no) + '">후기 내용</label>' +
+          '<textarea class="input" id="t-' + P.esc(b.no) + '" placeholder="공연은 어땠나요? 10자 이상 적어 주세요.">' + (rv ? P.esc(rv.text) : '') + '</textarea>' +
+          '<div class="rv-form__row"><span class="field__error" data-rv-err></span><button type="button" class="small-btn" data-rv-cancel>닫기</button><button type="submit" class="btn-main" style="min-height:40px;font-size:14px">' + (rv ? '고친 후기 저장' : '후기 남기고 1,000P 받기') + '</button></div>' +
+        '</form>' : '') + '</li>';
     }).join('') + '</ul>' : empty('아직 예매한 공연이 없어요', '보고 싶은 공연을 골라 예매해 보세요.', 'booking.html', '예매하러 가기');
 
     // 관심 공연
@@ -73,7 +88,35 @@
     }).join('') + '</ul>' : empty('받기로 한 오픈 알림이 없어요', '메인의 티켓 오픈 예정에서 종 버튼을 누르면 여기에 모여요.', 'index.html#tickets', '오픈 예정 보기');
   }
 
+  // review form: open/close, star picking, save
+  document.addEventListener('change', function (e) {
+    var f = e.target.closest('.rv-form'); if (!f || e.target.type !== 'radio') return;
+    var v = +e.target.value;
+    [].forEach.call(f.querySelectorAll('.stars-in label'), function (l, i) { l.classList.toggle('is-on', i < v); });
+    f.querySelector('[data-rv-err]').textContent = '';
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest('.rv-form'); if (!f) return;
+    e.preventDefault();
+    var no = f.getAttribute('data-rv'), pick = f.querySelector('input:checked'), text = f.querySelector('textarea').value.trim();
+    var msg = !pick ? '별점을 골라 주세요.' : text.length < 10 ? '후기를 10자 이상 적어 주세요.' : '';
+    f.querySelector('[data-rv-err]').textContent = msg;
+    if (msg) return;
+    var b = S.bookings().filter(function (x) { return x.no === no; })[0];
+    var isNew = S.saveReview(no, { id: b.id, rating: +pick.value, text: text, name: user.name, at: Date.now() });
+    render();
+    var btn = document.querySelector('[data-write="' + no + '"]'); if (btn) btn.focus();
+    if (isNew) alert('후기를 남겨 1,000P가 쌓였어요. 공연 상세 페이지에서도 보여요.');
+  });
   document.addEventListener('click', function (e) {
+    var w = e.target.closest('[data-write]'), x = e.target.closest('[data-rv-cancel]');
+    if (w) {
+      var f = document.querySelector('[data-rv="' + w.getAttribute('data-write') + '"]');
+      f.hidden = !f.hidden; w.setAttribute('aria-expanded', f.hidden ? 'false' : 'true');
+      if (!f.hidden) f.querySelector('textarea').focus();
+      return;
+    }
+    if (x) { var ff = x.closest('.rv-form'); ff.hidden = true; return; }
     var c = e.target.closest('[data-cancel]'), u = e.target.closest('[data-unlike]'), a = e.target.closest('[data-unalarm]');
     if (c) {
       if (!confirm('이 예매를 취소할까요? 시안이라 실제 환불은 이뤄지지 않아요.')) return;
