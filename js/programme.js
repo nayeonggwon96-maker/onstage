@@ -90,7 +90,7 @@
   function buildMonth() {
     grid.innerHTML = '';
     cells = [];
-    monthEl.textContent = viewY + '.' + pad(viewM + 1);
+    monthEl.textContent = viewY + ' . ' + pad(viewM + 1);
 
     var lead = new Date(viewY, viewM, 1).getDay();
     var last = new Date(viewY, viewM + 1, 0).getDate();
