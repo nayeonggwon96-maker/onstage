@@ -552,16 +552,32 @@ mark { background: var(--yellow); color: inherit; padding: 0 1px; }
 /* =========================================================
    MY PAGE
    ========================================================= */
-.me { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 28px 32px; border-radius: 24px; background: var(--charcoal); color: #fff; }
-.me__hi { font-family: var(--font-display); font-weight: 400; font-size: 32px; }
-.me__hi span { color: var(--yellow); }
-.me__mail { margin-top: 6px; font-size: 13px; color: rgba(255,255,255,.65); }
-.me__stats { display: flex; gap: 28px; }
-.me__stats div { text-align: center; }
-.me__stats b { display: block; font-family: var(--font-grotesk); font-weight: 800; font-size: 28px; }
-.me__stats span { font-size: 12px; color: rgba(255,255,255,.65); }
-.me .btn-ghost { border-color: rgba(255,255,255,.5); color: #fff; min-height: 44px; }
-.me .btn-ghost:hover { background: rgba(255,255,255,.1); color: #fff; }
+/* side menu: name, menu with counts, quiet logout link at the bottom */
+.me-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
+.me-side { position: sticky; top: 88px; padding: 28px 24px; border-radius: 24px; background: #fff; }
+.me-side__hi { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.2; word-break: break-all; }
+.me-side__mail { margin-top: 4px; font-size: 12px; color: var(--ink-soft); word-break: break-all; }
+.me-side__tier {
+  display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 999px; background: var(--paper);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--ink); text-decoration: none;
+}
+.me-side__tier:hover { background: var(--yellow); color: var(--ink); }
+.me-side__menu { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(26,26,33,.12); display: grid; gap: 2px; }
+.me-side__menu button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 14px;
+  border: none; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left;
+}
+.me-side__menu button:hover { background: var(--paper); }
+.me-side__menu button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.me-side__menu em { font-style: normal; font-family: var(--font-grotesk); font-weight: 800; color: var(--ink-soft); }
+.me-side__menu button[aria-selected="true"] em { color: var(--yellow); }
+.me-side__out { margin-top: 20px; padding: 16px 14px 0; border-top: 1px solid rgba(26,26,33,.12); }
+.logout-link {
+  padding: 0; border: none; background: none; font: inherit; font-size: 13px; color: var(--ink-soft); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(26,26,33,.3);
+}
+.logout-link:hover { color: var(--ink); text-decoration-color: currentColor; }
+.me-main__h { margin: 0 0 20px; font-size: 22px; font-weight: 900; }
 .bk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .bk {
   display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 20px; align-items: center;
@@ -606,7 +622,9 @@ mark { background: var(--yellow); color: inherit; padding: 0 1px; }
   .bk { grid-template-columns: 64px minmax(0, 1fr); }
   .bk img { width: 64px; }
   .bk__side { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
-  .me__stats { gap: 18px; }
+  .me-layout { grid-template-columns: 1fr; gap: 28px; }
+  .me-side { position: static; }
+  .me-side__menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 }
 @media (max-width: 600px) {
   .how, .tiers { grid-template-columns: 1fr; }

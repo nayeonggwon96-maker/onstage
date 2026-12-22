@@ -31,9 +31,6 @@
 
     $('[data-me-name]').textContent = user.name;
     $('[data-me-mail]').textContent = user.email || '이메일을 등록하지 않았어요';
-    $('[data-n="bookings"]').textContent = bookings.length;
-    $('[data-n="likes"]').textContent = likeIds.length;
-    $('[data-n="coupons"]').textContent = cpCount;
     [['bookings', bookings.length], ['likes', likeIds.length], ['coupons', cpCount], ['alarms', alarmIds.length]].forEach(function (x) {
       $('[data-tab="' + x[0] + '"] em').textContent = x[1];
     });
@@ -87,5 +84,6 @@
   $('[data-logout]').addEventListener('click', function () { S.signOut(); location.href = 'index.html'; });
 
   render();
-  P.tabs();
+  var NAMES = { bookings: '예매 내역', likes: '관심 공연', coupons: '쿠폰', alarms: '오픈 알림' };
+  P.tabs(function (name) { $('[data-panel-title]').textContent = NAMES[name]; });
 })();

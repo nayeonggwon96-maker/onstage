@@ -65,7 +65,7 @@
     btns.forEach(function (b, i) {
       b.addEventListener('click', function () { history.replaceState(null, '', '#' + b.getAttribute('data-tab')); show(b.getAttribute('data-tab')); });
       b.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
         e.preventDefault();
         var n = btns[(i + d + btns.length) % btns.length];
         history.replaceState(null, '', '#' + n.getAttribute('data-tab'));
