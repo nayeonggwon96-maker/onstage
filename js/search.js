@@ -79,17 +79,17 @@
     });
 
     list.innerHTML = rows.map(function (x) {
-      var s = x.s, href = 'booking.html?id=' + encodeURIComponent(s.id);
+      var s = x.s, href = 'show.html?id=' + encodeURIComponent(s.id), book = 'booking.html?id=' + encodeURIComponent(s.id);
       var tag = '<span class="status-tag status-tag--' + x.st.cls + '">' + x.st.t + '</span>';
       return '<li class="r-card' + (x.st.ended ? ' r-card--ended' : '') + '">' +
-        '<a class="r-card__img" href="' + href + '" style="--wall:' + s.wall + '" aria-label="' + P.esc(s.title) + ' 예매하기">' +
+        '<a class="r-card__img" href="' + href + '" style="--wall:' + s.wall + '" aria-label="' + P.esc(s.title) + ' 상세 보기">' +
           '<img src="' + s.img + '" alt="" loading="lazy">' + tag + '</a>' +
         '<div class="r-card__meta"><span class="genre-dot" style="--g:' + (P.genres[s.genre] || '#E8973A') + '"><i></i>' + P.esc(s.genre) +
           (s.rank ? ' · RANK ' + s.rank : '') + '</span></div>' +
         '<h3 class="r-card__title"><a href="' + href + '">' + highlight(s.title, state.q) + '</a></h3>' +
         (s.en ? '<div class="r-card__en">' + highlight(s.en, state.q) + '</div>' : '') +
         '<p class="r-card__facts">' + highlight(s.venue, state.q) + '<br>' + P.esc(s.date) + '</p>' +
-        (x.st.ended ? '' : '<a class="r-card__book" href="' + href + '">예매하기</a>') +
+        (x.st.ended ? '' : '<a class="r-card__book" href="' + book + '">예매하기</a>') +
       '</li>';
     }).join('');
 

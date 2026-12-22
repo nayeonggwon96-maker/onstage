@@ -305,6 +305,10 @@ a:hover { color: var(--sky-ink); }
 .detail__facts dt { font-weight: 700; }
 .detail__facts dd { margin: 0; color: #45464C; }
 .detail__source { font-size: 13px; font-weight: 700; text-underline-offset: 4px; }
+.detail__links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.icon-btn.is-liked { color: var(--red); border-color: var(--red); }
+.icon-btn.is-liked svg { fill: currentColor; }
+.icon-btn.is-liked:hover { background: var(--red); color: #fff; }
 .detail__actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
 .detail__close { position: absolute; right: 12px; top: 12px; background: var(--paper); }
 

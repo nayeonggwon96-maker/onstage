@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="css/intro.css?v=20261222c">
+  <link rel="stylesheet" href="css/intro.css?v=20261222i">
   <link rel="stylesheet" href="css/featured.css?v=20261222c">
   <link rel="stylesheet" href="css/genres.css?v=20261222c">
   <link rel="stylesheet" href="css/programme.css?v=20261222b">
@@ -49,12 +49,12 @@
     <header class="intro__header">
       <a href="#intro" class="intro__logo">ON·STAGE</a>
       <nav class="intro__nav" aria-label="장르 메뉴">
-        <a href="#musical">뮤지컬</a>
-        <a href="#play">연극</a>
-        <a href="#concert">콘서트</a>
-        <a href="#classic">클래식·무용</a>
-        <a href="#exhibition">전시</a>
-        <a href="#kids">아동·가족</a>
+        <a href="search.html?genre=뮤지컬">뮤지컬</a>
+        <a href="search.html?genre=연극">연극</a>
+        <a href="search.html?genre=콘서트">콘서트</a>
+        <a href="search.html?genre=클래식·무용">클래식·무용</a>
+        <a href="search.html?genre=전시">전시</a>
+        <a href="search.html?genre=아동·가족">아동·가족</a>
       </nav>
       <div class="intro__actions">
         <a href="search.html" class="icon-btn icon-btn--soft" aria-label="공연 검색">
@@ -350,14 +350,14 @@
           <h2>혜택</h2>
           <a href="#promo">이벤트·쿠폰</a>
           <a href="#reviews">관객 평점</a>
-          <a href="#footer">멤버십</a>
+          <a href="membership.html">멤버십</a>
         </div>
         <div>
           <h2>고객 안내</h2>
-          <a href="#footer">예매 방법</a>
-          <a href="#footer">취소·환불 규정</a>
-          <a href="#footer">자주 묻는 질문</a>
-          <a href="#footer">1:1 문의</a>
+          <a href="help.html#guide">예매 방법</a>
+          <a href="help.html#refund">취소·환불 규정</a>
+          <a href="help.html#faq">자주 묻는 질문</a>
+          <a href="help.html#qna">1:1 문의</a>
         </div>
         <div class="site-foot__cs">
           <h2>고객센터</h2>
@@ -368,7 +368,7 @@
     </div>
     <div class="site-foot__legal">
       <span>© 2026 ON·STAGE · 디자인 시안 (고객센터 번호와 운영 시간은 예시예요)</span>
-      <span class="site-foot__links"><a href="#footer">이용약관</a><a href="#footer"><b>개인정보처리방침</b></a><a href="#footer">청소년보호정책</a></span>
+      <span class="site-foot__links"><a href="policy.html#terms">이용약관</a><a href="policy.html#privacy"><b>개인정보처리방침</b></a><a href="policy.html#youth">청소년보호정책</a></span>
     </div>
   </footer>
   <!-- ===== /FOOTER ===== -->
@@ -390,10 +390,10 @@
           <dt>장소</dt><dd data-d-venue></dd>
           <dt>가격</dt><dd>[좌석 등급별 가격]</dd>
         </dl>
-        <a class="detail__source" data-d-url href="#" target="_blank" rel="noopener">NOL 티켓에서 공연 정보 보기 ↗</a>
+        <div class="detail__links"><a class="detail__source" data-d-page href="show.html">공연 상세 페이지 →</a><a class="detail__source" data-d-url href="#" target="_blank" rel="noopener">NOL 티켓 ↗</a></div>
         <div class="detail__actions">
           <a href="booking.html" class="pill-btn pill-btn--lg" data-d-book>예매하기</a>
-          <button type="button" class="icon-btn icon-btn--lg" aria-label="관심 공연에 추가">
+          <button type="button" class="icon-btn icon-btn--lg" aria-label="관심 공연에 추가" aria-pressed="false" data-like="">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg>
           </button>
         </div>
@@ -404,11 +404,12 @@
     </div>
   </div>
 
+  <script src="js/store.js?v=20261222j"></script>
   <script src="js/shows.js?v=20261221b"></script>
-  <script src="js/intro-gallery.js?v=20261222c"></script>
+  <script src="js/intro-gallery.js?v=20261222i"></script>
   <script src="js/marquee.js?v=20261221b"></script>
   <script src="js/featured.js?v=20261222c"></script>
-  <script src="js/genres.js?v=20261222c"></script>
+  <script src="js/genres.js?v=20261222i"></script>
   <script src="js/calendar-shows.js?v=20261221b"></script>
   <script src="js/programme.js?v=20261221b"></script>
   <script src="js/ticket-open.js?v=20261221b"></script>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회원가입 — ON·STAGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/intro.css?v=20261222i">
+  <link rel="stylesheet" href="css/pages.css?v=20261222i">
+</head>
+<body class="sub">
+  <header class="intro__header page-head">
+    <a href="index.html" class="intro__logo">ON·STAGE</a>
+    <nav class="intro__nav" aria-label="장르 메뉴">
+      <a href="search.html?genre=뮤지컬">뮤지컬</a>
+      <a href="search.html?genre=연극">연극</a>
+      <a href="search.html?genre=콘서트">콘서트</a>
+      <a href="search.html?genre=클래식·무용">클래식·무용</a>
+      <a href="search.html?genre=전시">전시</a>
+      <a href="search.html?genre=아동·가족">아동·가족</a>
+    </nav>
+    <div class="intro__actions">
+      <a href="search.html" class="icon-btn icon-btn--soft" aria-label="공연 검색">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+      <a href="login.html" class="intro__login">로그인</a>
+      <a href="booking.html" class="pill-btn">예매하기</a>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <form class="signup" novalidate data-signup>
+      <div class="page__kicker mono">JOIN — ON·STAGE 회원가입</div>
+      <h1>회원가입</h1>
+      <p>가입하면 첫 예매 3,000원 할인 쿠폰을 쓸 수 있어요.</p>
+
+      <div class="field">
+        <label for="su-email">이메일 (아이디) *</label>
+        <input class="input" id="su-email" type="email" autocomplete="email" placeholder="example@onstage.kr" aria-describedby="su-email-err">
+        <span class="field__error" id="su-email-err"></span>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="su-pw">비밀번호 *</label>
+          <input class="input" id="su-pw" type="password" autocomplete="new-password" placeholder="영문·숫자 8자 이상" aria-describedby="su-pw-err">
+          <span class="field__error" id="su-pw-err"></span>
+        </div>
+        <div class="field">
+          <label for="su-pw2">비밀번호 확인 *</label>
+          <input class="input" id="su-pw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력" aria-describedby="su-pw2-err">
+          <span class="field__error" id="su-pw2-err"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="su-name">이름 *</label>
+        <input class="input" id="su-name" autocomplete="name" placeholder="홍길동" aria-describedby="su-name-err">
+        <span class="field__error" id="su-name-err"></span>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="su-tel">휴대폰 번호 *</label>
+          <input class="input" id="su-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="su-tel-err">
+          <span class="field__error" id="su-tel-err"></span>
+        </div>
+        <div class="field">
+          <label for="su-birth">생년월일 *</label>
+          <input class="input" id="su-birth" inputmode="numeric" autocomplete="bday" placeholder="19990101" aria-describedby="su-birth-err">
+          <span class="field__error" id="su-birth-err"></span>
+        </div>
+      </div>
+
+      <div class="terms" role="group" aria-labelledby="terms-label">
+        <span class="sr-only" id="terms-label">약관 동의</span>
+        <label class="check terms__all"><input type="checkbox" data-terms-all> 전체 동의</label>
+        <div class="terms__row"><label class="check"><input type="checkbox" data-term required> [필수] 만 14세 이상이에요</label></div>
+        <div class="terms__row"><label class="check"><input type="checkbox" data-term required> [필수] 이용약관 동의</label><a href="policy.html#terms" target="_blank">보기</a></div>
+        <div class="terms__row"><label class="check"><input type="checkbox" data-term required> [필수] 개인정보 수집·이용 동의</label><a href="policy.html#privacy" target="_blank">보기</a></div>
+        <div class="terms__row"><label class="check"><input type="checkbox" data-term> [선택] 공연 소식·혜택 알림 받기</label></div>
+        <span class="field__error" data-terms-err></span>
+      </div>
+
+      <button type="submit" class="btn-main">가입하기</button>
+      <p class="login__join">이미 회원이신가요? <a class="link-btn" href="login.html">로그인</a></p>
+    </form>
+
+    <section class="signup signup__done" data-signup-done hidden tabindex="-1" aria-labelledby="su-done">
+      <span class="done__mark" aria-hidden="true" style="margin:0 auto"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h1 id="su-done"><span data-name></span>님, 환영해요!</h1>
+      <p>가입이 끝났어요. 시안이라 실제 계정은 만들어지지 않고, 이 브라우저에만 로그인 상태가 저장돼요.</p>
+      <div class="done__actions">
+        <a class="btn-ghost" href="mypage.html">마이페이지</a>
+        <a class="btn-main btn-main--yellow" href="booking.html">공연 예매하기</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js?v=20261222j"></script>
+  <script src="js/signup.js?v=20261222i"></script>
+</body>
+</html>

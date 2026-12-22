@@ -247,6 +247,9 @@
     d$('[data-d-venue]').textContent = s.venue;
     d$('[data-d-url]').href = 'https://nol.yanolja.com/ticket/products/' + s.id;
     var book = d$('[data-d-book]'); if (book) book.href = 'booking.html?id=' + encodeURIComponent(s.id);
+    var page = d$('[data-d-page]'); if (page) page.href = 'show.html?id=' + encodeURIComponent(s.id);
+    var like = d$('[data-like]');
+    if (like) { like.setAttribute('data-like', s.id); if (window.ONSTAGE_STORE) window.ONSTAGE_STORE.paintLike(like); }
     detail.hidden = false;
     d$('[data-close]').focus();
   }

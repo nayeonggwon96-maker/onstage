@@ -41,7 +41,7 @@
         '<div class="g-room__en">' + r.en + '</div>' +
         '<h3 class="g-room__ko">' + r.g + '</h3>' +
         '<div class="g-room__count">' + pad(list.length) + ' SHOWS · TOP ' + list.length + '</div>' +
-        '<a class="g-room__all" href="#' + r.id + '-all">' + r.g + ' 전체 보기 →</a>' +
+        '<a class="g-room__all" href="search.html?genre=' + encodeURIComponent(r.g) + '">' + r.g + ' 전체 보기 →</a>' +
       '</div><div class="g-room__shows">' +
       list.map(function (x, n) {
         var s = x.s;

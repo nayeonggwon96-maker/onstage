@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마이페이지 — ON·STAGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/intro.css?v=20261222i">
+  <link rel="stylesheet" href="css/pages.css?v=20261222i">
+</head>
+<body class="sub">
+  <header class="intro__header page-head">
+    <a href="index.html" class="intro__logo">ON·STAGE</a>
+    <nav class="intro__nav" aria-label="장르 메뉴">
+      <a href="search.html?genre=뮤지컬">뮤지컬</a>
+      <a href="search.html?genre=연극">연극</a>
+      <a href="search.html?genre=콘서트">콘서트</a>
+      <a href="search.html?genre=클래식·무용">클래식·무용</a>
+      <a href="search.html?genre=전시">전시</a>
+      <a href="search.html?genre=아동·가족">아동·가족</a>
+    </nav>
+    <div class="intro__actions">
+      <a href="search.html" class="icon-btn icon-btn--soft" aria-label="공연 검색">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+      <a href="login.html" class="intro__login">로그인</a>
+      <a href="booking.html" class="pill-btn">예매하기</a>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <div class="page__inner" data-me>
+      <div class="page__kicker mono">MY PAGE</div>
+      <h1 class="page__title" style="margin-bottom:28px">마이페이지</h1>
+      <section class="me" aria-label="내 정보">
+        <div>
+          <div class="me__hi"><span data-me-name></span>님의 무대</div>
+          <div class="me__mail" data-me-mail></div>
+        </div>
+        <div class="me__stats">
+          <div><b data-n="bookings">0</b><span>예매</span></div>
+          <div><b data-n="likes">0</b><span>관심 공연</span></div>
+          <div><b data-n="coupons">0</b><span>쿠폰</span></div>
+        </div>
+        <button type="button" class="btn-ghost" data-logout>로그아웃</button>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="마이페이지 메뉴">
+        <button type="button" class="tab" role="tab" data-tab="bookings" aria-controls="p-bookings">예매 내역 <em>0</em></button>
+        <button type="button" class="tab" role="tab" data-tab="likes" aria-controls="p-likes">관심 공연 <em>0</em></button>
+        <button type="button" class="tab" role="tab" data-tab="coupons" aria-controls="p-coupons">쿠폰 <em>0</em></button>
+        <button type="button" class="tab" role="tab" data-tab="alarms" aria-controls="p-alarms">오픈 알림 <em>0</em></button>
+      </div>
+      <section class="panel" role="tabpanel" id="p-bookings" data-panel="bookings"></section>
+      <section class="panel" role="tabpanel" id="p-likes" data-panel="likes" hidden></section>
+      <section class="panel" role="tabpanel" id="p-coupons" data-panel="coupons" hidden></section>
+      <section class="panel" role="tabpanel" id="p-alarms" data-panel="alarms" hidden></section>
+      <p class="page__note" style="margin-top:40px">디자인 시안이에요. 예매·관심 공연·쿠폰·알림은 이 브라우저에만 저장돼요.</p>
+    </div>
+  </main>
+
+  <script src="js/store.js?v=20261222j"></script>
+  <script src="js/shows.js?v=20261222i"></script>
+  <script src="js/calendar-shows.js?v=20261222i"></script>
+  <script src="js/ticket-open.js?v=20261222i"></script>
+  <script src="js/pages-common.js?v=20261222i"></script>
+  <script src="js/mypage.js?v=20261222i"></script>
+</body>
+</html>

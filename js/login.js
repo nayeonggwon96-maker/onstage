@@ -43,7 +43,11 @@
     if (!pw.value) { setErr(pw, $('[data-err-pw]'), '비밀번호를 입력해 주세요.'); bad = bad || pw; }
     else if (pw.value.length < 8) { setErr(pw, $('[data-err-pw]'), '비밀번호는 8자 이상이에요.'); bad = bad || pw; }
     if (bad) { notice.hidden = true; bad.focus(); return; }
-    say(uid.value.trim() + '님, 반가워요! 디자인 시안이라 실제로 로그인되지는 않아요.', true);
+    var id = uid.value.trim();
+    if (window.ONSTAGE_STORE) window.ONSTAGE_STORE.signIn({ name: id.split('@')[0], email: id.indexOf('@') > 0 ? id : '' });
+    say(id.split('@')[0] + '님, 반가워요! 마이페이지로 이동할게요. (시안이라 비밀번호는 확인하지 않아요)', true);
+    var next = P.param('next');
+    setTimeout(function () { location.href = next && /^[a-z]+\.html/.test(next) ? next : 'mypage.html'; }, 900);
   });
 
   [].forEach.call(document.querySelectorAll('[data-todo]'), function (b) {
