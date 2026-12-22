@@ -1,7 +1,7 @@
 /* booking.html — 공연 → 날짜·회차 → 좌석 등급·매수 → 결제 → 완료.
    booking.html?id=공연ID 로 들어오면 2단계(날짜)부터 시작해요.
-   가격·회차·잔여석은 모두 예시 값이고, 잔여석은 공연·날짜·회차로 정해지는
-   가짜 숫자라서 새로고침해도 같아요. */
+   좌석 가격은 NOL 티켓의 실제 값, 회차·잔여석은 예시 값이에요. 잔여석은
+   공연·날짜·회차로 정해지는 가짜 숫자라서 새로고침해도 같아요. */
 (function () {
   var P = window.ONSTAGE_PAGES;
   var $ = function (sel) { return document.querySelector(sel); };
@@ -9,39 +9,55 @@
   var MAX = 4, FEE = 2000;
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 
-  /* ---------- example prices and times by genre ---------- */
-  var GRADES = {
-    '뮤지컬': [
-      { n: 'VIP석', p: 170000, d: '1층 앞·중앙 구역', c: '#E8973A' },
-      { n: 'R석', p: 140000, d: '1층 뒤·2층 앞 구역', c: '#E4D869' },
-      { n: 'S석', p: 110000, d: '2층', c: '#9EC4E8' },
-      { n: 'A석', p: 80000, d: '3층', c: '#CFCAB0' }
-    ],
-    '연극': [
-      { n: 'R석', p: 60000, d: '앞쪽 1–8열', c: '#E8973A' },
-      { n: 'S석', p: 45000, d: '뒤쪽 9열부터', c: '#9EC4E8' }
-    ],
-    '콘서트': [
-      { n: 'VIP석', p: 176000, d: '플로어 지정석', c: '#E8973A' },
-      { n: 'R석', p: 154000, d: '1층 지정석', c: '#E4D869' },
-      { n: 'S석', p: 132000, d: '2층 지정석', c: '#9EC4E8' }
-    ],
-    '클래식·무용': [
-      { n: 'R석', p: 120000, d: '1층 중앙', c: '#E8973A' },
-      { n: 'S석', p: 90000, d: '1층 양옆·2층 앞', c: '#E4D869' },
-      { n: 'A석', p: 60000, d: '2층 뒤', c: '#9EC4E8' },
-      { n: 'B석', p: 30000, d: '3층', c: '#CFCAB0' }
-    ],
-    '전시': [
-      { n: '성인', p: 22000, d: '만 19세 이상', c: '#E8973A' },
-      { n: '청소년', p: 16000, d: '만 13–18세 (관람 시 증빙)', c: '#E4D869' },
-      { n: '어린이', p: 12000, d: '만 4–12세', c: '#9EC4E8' }
-    ],
-    '아동·가족': [
-      { n: 'R석', p: 50000, d: '앞쪽 구역 · 24개월 이상 1인 1매', c: '#E8973A' },
-      { n: 'S석', p: 40000, d: '뒤쪽 구역 · 24개월 이상 1인 1매', c: '#9EC4E8' }
-    ]
+  /* ---------- seat prices: NOL 티켓 공연 페이지 '가격' (2026-12-22 확인) ----------
+     기본 가격만 옮겼어요. 특정 기간·공연일에만 파는 가격과 카드 할인가는 빠져 있어요.
+     두 도시 이야기(26017076)는 로터리 응모만 받고 가격이 없어서 예매 목록에서 빠져요. */
+  var RAW = {
+    '26017721': [['전석', 50000]],
+    '26003518': [['안락사석', 50000], ['마돈나석', 50000], ['바보레옹석', 50000], ['배려석', 50000]],
+    '26015601': [['R석', 120000], ['S석', 100000], ['A석', 60000], ['B석', 30000], ['C석', 10000]],
+    'P0004869': [['VIP석', 140000], ['R석', 120000], ['S석', 90000], ['A석', 60000], ['B석', 30000]],
+    '26013993': [['VIP석', 180000], ['R석', 150000], ['S석', 120000], ['A석', 90000]],
+    '26014015': [['VIP석', 180000], ['OP석', 180000], ['R석', 150000], ['S석', 120000], ['A석', 90000]],
+    '26016788': [['SR석', 165000], ['R석', 143000], ['S석', 132000]],
+    '26017268': [['사운드체크 VIP석', 187000], ['2층 지정석', 154000]],
+    '26016249': [['얼리버드 입장권', 16000, '2027.01.21까지 · 정가 25,000원']],
+    '26011790': [['성인 입장권', 14000]],
+    '26017725': [['전석', 40000]],
+    '26013994': [['VIP석', 77000], ['R석', 66000]],
+    '26007416': [['VIP석', 190000], ['R석', 160000], ['S석', 130000], ['A석', 90000]],
+    '26013995': [['VIP석', 190000], ['R석', 160000], ['S석', 130000], ['A석', 90000]],
+    '26014509': [['VIP석', 180000], ['R석', 150000], ['S석', 110000], ['A석', 80000]],
+    'L0000150': [['OP석', 170000], ['VIP석', 170000], ['시카고석', 160000], ['R석', 150000], ['S석', 110000], ['A석', 80000]],
+    '24006928': [['전석', 60000]],
+    '26016586': [['전석', 66000]],
+    '26016708': [['R석', 70000], ['S석', 50000]],
+    '26008423': [['전석', 50000]],
+    '26015508': [['SR석', 154000], ['R석', 143000]],
+    '26015783': [['VIP석', 165000, '현장 수령'], ['R석', 154000, '현장 수령'], ['S석', 143000], ['A석', 132000], ['시야제한석', 121000]],
+    '26016892': [['VIP석', 198000], ['R석', 165000]],
+    '26017699': [['지정석', 33000]],
+    '26017337': [['전석', 143000]],
+    '26017828': [['스탠딩', 99000]],
+    '26014713': [['R석', 150000], ['S석', 120000], ['A석', 80000], ['B석', 50000], ['C석', 10000]],
+    '26017336': [['R석', 120000], ['S석', 90000], ['A석', 60000], ['B석', 30000]],
+    '26017823': [['VIP석', 70000], ['R석', 60000], ['S석', 50000], ['A석', 40000]],
+    '26012277': [['성인', 23000, '만 19–64세'], ['청소년', 18000, '만 13–18세'], ['어린이', 14000, '만 3–12세']],
+    '26013560': [['성인', 23000], ['청소년', 18000], ['어린이', 15000]],
+    '26016196': [['성인', 20000], ['어린이·청소년', 13000]],
+    '26016945': [['입장권', 209000]],
+    '26016140': [['얼리버드 1인 입장권', 18000, '2027.01.27까지 · 정가 25,000원']],
+    '26010372': [['동동이석', 66000]],
+    '26015566': [['애벌레석', 66000]],
+    '26015241': [['VIP석', 70000, '1층'], ['R석', 50000, '2층']],
+    '26015755': [['R석', 35900]]
   };
+  var SW = ['#E8973A', '#E4D869', '#9EC4E8', '#C9532F', '#CFCAB0', '#6FA3D6'];
+  var PRICES = {};
+  Object.keys(RAW).forEach(function (id) {
+    PRICES[id] = RAW[id].map(function (r, i) { return { n: r[0], p: r[1], d: r[2] || '', c: SW[i % SW.length] }; });
+  });
+  function gradesOf(s) { return s ? PRICES[s.id] || [] : []; }
   function timesFor(s, d) {
     var wd = d.getDay(), weekend = wd === 0 || wd === 6;
     switch (s.genre) {
@@ -95,10 +111,10 @@
   /* ---------- state ---------- */
   var st = { step: 1, show: null, date: null, time: null, qty: {}, coupon: 'none', done: false };
   var view = null;        // calendar month on screen
-  var bookable = P.shows.filter(function (s) { return !P.status(s).ended; });
+  var bookable = P.shows.filter(function (s) { return !P.status(s).ended && PRICES[s.id]; });
 
   function totals() {
-    var n = 0, price = 0, grades = st.show ? GRADES[st.show.genre] || [] : [];
+    var n = 0, price = 0, grades = gradesOf(st.show);
     grades.forEach(function (g) { var q = st.qty[g.n] || 0; n += q; price += q * g.p; });
     var fee = n * FEE, off = 0;
     if (n && st.coupon === 'first') off = Math.min(3000, price);
@@ -209,7 +225,7 @@
 
   /* ---------- step 3: grades ---------- */
   function renderGrades() {
-    var s = st.show, grades = GRADES[s.genre] || [], t = totals();
+    var s = st.show, grades = gradesOf(s), t = totals();
     $('[data-s3-title]').textContent = isExhibit(s) ? '권종과 매수를 골라 주세요' : '좌석 등급과 매수를 골라 주세요';
     $('[data-limit-note]').textContent = isExhibit(s)
       ? '지정 좌석이 없는 전시라 고른 시간대에 입장하면 돼요.'
@@ -305,7 +321,7 @@
     }
     $('[data-sum-date]').textContent = st.date ? dateLabel(st.date) : '—';
     $('[data-sum-time]').textContent = st.time || '—';
-    var grades = s ? GRADES[s.genre] || [] : [];
+    var grades = gradesOf(s);
     $('[data-sum-seats]').textContent = t.n ? grades.filter(function (g) { return st.qty[g.n]; }).map(function (g) { return g.n + ' ' + st.qty[g.n] + '매'; }).join(', ') : '—';
     $('[data-sum-price]').textContent = P.won(t.price);
     $('[data-sum-fee]').textContent = P.won(t.fee);
@@ -361,7 +377,7 @@
   });
 
   function finish() {
-    var s = st.show, t = totals(), grades = GRADES[s.genre] || [];
+    var s = st.show, t = totals(), grades = gradesOf(s);
     var no = 'T' + key(P.today).replace(/\./g, '').slice(2) + '-' + pad(hash(s.id + key(st.date) + st.time + Date.now()) % 100) + (hash(nameIn.value + Date.now()) % 9000 + 1000);
     $('[data-done-ticket]').innerHTML = '<img src="' + s.img + '" alt="' + P.esc(s.title) + ' 포스터">' +
       '<div><div class="done__no">예매번호 ' + no + '</div><b style="display:block;margin-top:6px;font-size:18px">' + P.esc(s.title) + '</b>' +
@@ -379,6 +395,6 @@
 
   /* ---------- start ---------- */
   var start = P.find(P.param('id') || '');
-  if (start && !P.status(start).ended) { choose(start); renderPicks(); go(2, true); }
+  if (start && bookable.indexOf(start) >= 0) { choose(start); renderPicks(); go(2, true); }
   else go(1, true);
 })();
