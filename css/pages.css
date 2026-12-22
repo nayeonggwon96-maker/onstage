@@ -217,7 +217,9 @@ mark { background: var(--yellow); color: inherit; padding: 0 1px; }
   font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: border-color .2s;
 }
 .social button:hover { border-color: var(--ink); }
-.social__mark { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 900; }
+/* logos sit in one column: every label takes the width of the longest one */
+.social__label { width: 11.5em; text-align: left; }
+.social__mark { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 900; }
 .login__join { margin: 8px 0 0; text-align: center; font-size: 14px; color: var(--ink-soft); }
 .login__join .link-btn { color: var(--ink); font-weight: 700; text-decoration-color: currentColor; }
 
