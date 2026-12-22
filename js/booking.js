@@ -249,7 +249,7 @@
       var canAdd = left > q && t.n < MAX;
       return '<div class="grade' + (q ? ' is-on' : '') + '" style="--sw:' + g.c + '">' +
         '<span class="grade__sw" aria-hidden="true"></span>' +
-        '<div class="grade__name">' + g.n + '<small>' + g.d + (isExhibit(s) ? '' : left ? ' · 잔여 ' + left + '석' : ' · 매진') + '</small></div>' +
+        '<div class="grade__name">' + g.n + '<small>' + [g.d, isExhibit(s) ? '' : left ? '잔여 ' + left + '석' : '매진'].filter(Boolean).join(' · ') + '</small></div>' +
         '<div class="grade__price">' + P.won(g.p) + '</div>' +
         '<div class="stepper" role="group" aria-label="' + g.n + ' 매수">' +
           '<button type="button" data-minus="' + g.n + '" aria-label="' + g.n + ' 1매 빼기"' + (q ? '' : ' disabled') + '>−</button>' +
