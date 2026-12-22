@@ -128,7 +128,7 @@
   padding: 20px 24px 8px; border-radius: 28px; background: #2A2B3C;   /* card, pairs with the feature */
 }
 .t-timeline__head {
-  display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.5);
+  display: flex; justify-content: space-between; padding-bottom: 12px;
   font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.6);
 }
 .t-timeline__head b { color: #fff; font-weight: 500; }
