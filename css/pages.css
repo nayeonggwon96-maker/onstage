@@ -223,7 +223,7 @@ mark { background: var(--yellow); color: inherit; padding: 0 1px; }
 .sns__btn--google { background: #fff; box-shadow: inset 0 0 0 1.5px rgba(26,26,33,.15); }
 .sns__btn--google:hover { box-shadow: inset 0 0 0 1.5px rgba(26,26,33,.15), 0 8px 18px rgba(26,26,33,.14); }
 .login__join { margin: 8px 0 0; text-align: center; font-size: 14px; color: var(--ink-soft); }
-.login__join .link-btn { color: var(--ink); font-weight: 700; text-decoration-color: currentColor; }
+.login__join .link-btn { margin-left: 6px; color: var(--ink); font-weight: 700; text-decoration-color: currentColor; }
 
 /* =========================================================
    BOOKING
