@@ -48,7 +48,7 @@
 
   [].forEach.call(document.querySelectorAll('[data-todo]'), function (b) {
     b.addEventListener('click', function () {
-      say('‘' + b.textContent.trim() + '’ 화면은 아직 준비 중이에요.');
+      say('‘' + (b.getAttribute('aria-label') || b.textContent.trim()) + '’ 화면은 아직 준비 중이에요.');
     });
   });
 })();
