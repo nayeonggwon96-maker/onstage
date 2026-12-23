@@ -204,6 +204,13 @@ a:hover { color: var(--sky-ink); }
 .intro__logo {
   font-family: var(--font-condensed); font-weight: 400; font-size: 28px; letter-spacing: .01em; text-decoration: none;
 }
+/* logo: a stage light falls between ON and STAGE */
+.beam {
+  display: inline-block; width: .4em; height: .86em; margin: 0 .05em; vertical-align: baseline;
+  background: var(--yellow); clip-path: polygon(39% 0, 61% 0, 100% 100%, 0 100%);
+}
+.intro__logo { white-space: nowrap; }
+.intro__logo:hover .beam { background: var(--cream); }
 .intro__nav { display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500; }
 .intro__nav a { padding: 12px; text-decoration: none; }
 .intro__actions { display: flex; align-items: center; gap: 8px; }

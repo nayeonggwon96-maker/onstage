@@ -20,6 +20,8 @@
   display: inline-block; font-family: var(--font-condensed); font-size: clamp(48px, 4.6vw, 66px); line-height: .9;
   color: var(--ink); text-decoration: none;
 }
+.site-foot__logo { white-space: nowrap; }
+.site-foot__logo .beam { background: var(--orange); }
 .site-foot__card p { margin: 16px 0 24px; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
 .site-foot__btn {
   display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px;
