@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="css/intro.css?v=20261223g">
+  <link rel="stylesheet" href="css/intro.css?v=20261223n">
   <link rel="stylesheet" href="css/featured.css?v=20261222u">
   <link rel="stylesheet" href="css/genres.css?v=20261223d">
   <link rel="stylesheet" href="css/programme.css?v=20261222u">
@@ -98,8 +98,10 @@
       <div class="intro__caption-meta mono"><span data-cap-no>No.05 — 뮤지컬</span><span class="rank-chip" data-cap-rank>RANK 1</span></div>
       <div class="intro__caption-title" data-cap-title>레베카</div>
       <div class="intro__caption-rule"></div>
-      <div class="intro__caption-date" data-cap-date></div>
-      <div class="intro__caption-venue" data-cap-venue></div>
+      <div class="intro__caption-facts">
+        <div class="intro__caption-date" data-cap-date></div>
+        <div class="intro__caption-venue" data-cap-venue></div>
+      </div>
       <button type="button" class="text-btn" data-open-current>상세 정보 보기 →</button>
     </div>
   </section>
@@ -394,7 +396,7 @@
         <dl class="detail__facts">
           <dt>기간</dt><dd data-d-date></dd>
           <dt>장소</dt><dd data-d-venue></dd>
-          <dt>가격</dt><dd>[좌석 등급별 가격]</dd>
+          <dt>가격</dt><dd data-d-price></dd>
         </dl>
         <div class="detail__links"><a class="detail__source" data-d-page href="show.html">공연 상세 페이지 →</a><a class="detail__source" data-d-url href="#" target="_blank" rel="noopener">NOL 티켓 ↗</a></div>
         <div class="detail__actions">
@@ -412,7 +414,8 @@
 
   <script src="js/store.js?v=20261222u"></script>
   <script src="js/shows.js?v=20261222u"></script>
-  <script src="js/intro-gallery.js?v=20261223c"></script>
+  <script src="js/prices.js?v=20261222u"></script>
+  <script src="js/intro-gallery.js?v=20261223e"></script>
   <script src="js/marquee.js?v=20261222u"></script>
   <script src="js/featured.js?v=20261222u"></script>
   <script src="js/genres.js?v=20261223d"></script>

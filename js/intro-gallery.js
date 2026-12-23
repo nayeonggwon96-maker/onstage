@@ -177,7 +177,14 @@
     ui.capNo.textContent = 'No.' + pad(i + 1) + ' — ' + s.genre;
     ui.capRank.textContent = 'RANK ' + s.rank;
     ui.capRank.style.setProperty('--g', GENRES[s.genre] || '#DB532D');
-    ui.capTitle.textContent = s.title;
+    // 〈…〉 in its own span so a long title breaks before it
+    ui.capTitle.textContent = '';
+    s.title.split(/(〈.*〉)/).forEach(function (part) {
+      if (!part) return;
+      var node = document.createTextNode(part);
+      if (part.charAt(0) === '〈') { var sp = document.createElement('span'); sp.appendChild(node); node = sp; }
+      ui.capTitle.appendChild(node);
+    });
     ui.capDate.textContent = s.date;
     ui.capVenue.textContent = s.venue;
   }
@@ -231,6 +238,15 @@
   /* ---------- detail dialog ---------- */
   var lastFocus = null;
   var d$ = function (sel) { return detail.querySelector(sel); };
+  // lowest to highest seat price (js/prices.js); the full list is on show.html
+  function priceText(id) {
+    if (id === '26017076') return '추첨(로터리) 응모로만 판매';
+    var p = ((window.ONSTAGE_PRICES || {})[id] || []).map(function (r) { return r[1]; });
+    if (!p.length) return '가격 정보가 아직 없어요';
+    var lo = Math.min.apply(null, p), hi = Math.max.apply(null, p);
+    function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+    return lo === hi ? won(lo) : won(lo) + ' ~ ' + won(hi);
+  }
   function openDetail(i) {
     // an index into ONSTAGE_SHOWS, or a show object (calendar-only shows)
     var s = typeof i === 'object' ? i : SHOWS[i];
@@ -245,6 +261,7 @@
     d$('[data-d-en]').textContent = s.en;
     d$('[data-d-date]').textContent = s.date;
     d$('[data-d-venue]').textContent = s.venue;
+    d$('[data-d-price]').textContent = priceText(s.id);
     d$('[data-d-url]').href = 'https://nol.yanolja.com/ticket/products/' + s.id;
     var book = d$('[data-d-book]'); if (book) book.href = 'booking.html?id=' + encodeURIComponent(s.id);
     var page = d$('[data-d-page]'); if (page) page.href = 'show.html?id=' + encodeURIComponent(s.id);
