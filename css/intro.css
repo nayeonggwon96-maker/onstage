@@ -61,14 +61,15 @@ a:hover { color: var(--sky-ink); }
   perspective-origin: 50% 470px;
   will-change: transform;
 }
-.intro__world { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* --depth: how far the back wall stands from the screen. js/intro-gallery.js reads the same value */
+.intro__world { --depth: 740px; position: absolute; inset: 0; transform-style: preserve-3d; }
 .room, .room-strip, .room-fixture, .room-wash { position: absolute; pointer-events: none; }
 
 /* floor: polished warm concrete — no graphics, only light, seams and reflection */
 .room--floor {
-  left: calc(50% - 850px); top: 780px; width: 1700px; height: 1550px;
+  left: calc(50% - 850px); top: 780px; width: 1700px; height: calc(var(--depth) + 900px);
   border-radius: 450px 450px 0 0; overflow: hidden;
-  transform-origin: 50% 0; transform: translateZ(-650px) rotateX(90deg);
+  transform-origin: 50% 0; transform: translateZ(calc(var(--depth) * -1)) rotateX(90deg);
   /* dark polished floor: the wall colours and spots reflect in it */
   background-color: #1B1B24;
   background-image:
@@ -81,9 +82,9 @@ a:hover { color: var(--sky-ink); }
 }
 
 .room--ceiling {
-  left: calc(50% - 850px); top: -120px; width: 1700px; height: 1550px;
+  left: calc(50% - 850px); top: -120px; width: 1700px; height: calc(var(--depth) + 900px);
   border-radius: 450px 450px 0 0; overflow: hidden;
-  transform-origin: 50% 0; transform: translateZ(-650px) rotateX(90deg);
+  transform-origin: 50% 0; transform: translateZ(calc(var(--depth) * -1)) rotateX(90deg);
   background-color: #111118;
   background-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%);
 }
@@ -94,7 +95,7 @@ a:hover { color: var(--sky-ink); }
 
 .room--back {
   left: calc(50% - 402px); top: -120px; width: 804px; height: 900px;
-  transform: translateZ(-650px); transform-style: preserve-3d;
+  transform: translateZ(calc(var(--depth) * -1)); transform-style: preserve-3d;
   background-color: #1D1D27;   /* navy back wall */
   background-image:
     linear-gradient(0deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 86%, rgba(0,0,0,.3) 100%),
@@ -115,7 +116,7 @@ a:hover { color: var(--sky-ink); }
 .room__key i:nth-child(3) { background: var(--cream); }
 .room__key i:nth-child(4) { background: var(--yellow); }
 
-.room--left, .room--right { top: -120px; width: 1100px; height: 900px; transform-origin: 0 50%; }
+.room--left, .room--right { top: -120px; width: calc(var(--depth) + 450px); height: 900px; transform-origin: 0 50%; }
 .room--left {
   left: calc(50% - 850px);
   transform: translateZ(900px) rotateY(90deg);
@@ -129,7 +130,7 @@ a:hover { color: var(--sky-ink); }
 /* sky-blue wall (mirrors the left) */
 .room--right {
   left: calc(50% + 850px);
-  transform: translateZ(-200px) rotateY(-90deg);
+  transform: translateZ(calc(450px - var(--depth))) rotateY(-90deg);
   background-color: #8FB6DA;
   background-image:
     radial-gradient(ellipse 50% 45% at 38% 42%, rgba(255,255,255,.22), rgba(0,0,0,0) 70%),
@@ -163,10 +164,10 @@ a:hover { color: var(--sky-ink); }
 .poster__label i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--g, var(--sky)); }
 
 /* ---------- skylight: three slots in the ceiling, light bands on the floor ---------- */
-.room__sky { position: absolute; top: 260px; width: 18px; height: 820px; background: #FFF4D6; box-shadow: 0 0 26px 6px rgba(255,236,190,.45); opacity: .35; }
+.room__sky { position: absolute; top: 260px; width: 18px; height: calc(var(--depth) + 170px); background: #FFF4D6; box-shadow: 0 0 26px 6px rgba(255,236,190,.45); opacity: .35; }
 .room__sky--1 { left: 700px; } .room__sky--2 { left: 837px; } .room__sky--3 { left: 974px; }
 .floor__sun {
-  position: absolute; top: 120px; width: 74px; height: 1150px; transform: skewX(-26deg);
+  position: absolute; top: 120px; width: 74px; height: calc(var(--depth) + 500px); transform: skewX(-26deg);
   background: linear-gradient(180deg, rgba(255,240,200,0), rgba(255,240,200,.2) 18%, rgba(255,240,200,.12) 60%, rgba(255,240,200,0));
   filter: blur(8px);
 }
@@ -191,6 +192,12 @@ a:hover { color: var(--sky-ink); }
   position: relative; z-index: 30;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
   padding: 14px 40px 0;
+}
+/* equal side columns keep the menu in the exact centre, whatever the logo and buttons measure */
+@media (min-width: 901px) {
+  .intro__header { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .intro__logo { justify-self: start; }
+  .intro__actions { justify-self: end; }
 }
 .intro__header a { color: var(--cream); }
 .intro__header a:hover { color: var(--yellow); }
@@ -244,16 +251,6 @@ a:hover { color: var(--sky-ink); }
 .intro__progress { position: relative; width: 160px; height: 2px; background: rgba(255,255,255,.22); }
 .intro__progress div { position: absolute; top: -1px; height: 4px; border-radius: 2px; background: var(--yellow); }
 .intro__hint { font-size: 10px; letter-spacing: 0.1em; }
-
-/* ---------- scroll cue ---------- */
-.scroll-cue {
-  position: absolute; left: 50%; bottom: 86px; z-index: 10; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none;
-}
-.scroll-cue .mono { font-size: 10px; letter-spacing: .22em; }
-.scroll-cue__line { position: relative; width: 1px; height: 34px; background: rgba(255,255,255,.25); overflow: hidden; }
-.scroll-cue__line i { position: absolute; left: 0; top: 0; width: 1px; height: 14px; background: var(--yellow); animation: cue 1.8s ease-in-out infinite; }
-@keyframes cue { from { transform: translateY(-14px); } to { transform: translateY(34px); } }
 
 /* ---------- bottom right: translucent charcoal panel ---------- */
 .intro__caption {
@@ -334,12 +331,11 @@ a:hover { color: var(--sky-ink); }
   .intro__nav { display: none; }
   .intro__caption { display: none; }
   .intro__title { font-size: 34px; }
-  .intro__progress, .intro__hint, .scroll-cue { display: none; }
+  .intro__progress, .intro__hint { display: none; }
   .intro__title-block { bottom: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .detail__card { animation: none; }
-  .scroll-cue__line i { animation: none; }
 }
 
 /* ---------- quick search (js/quick-search.js): field inside the header ---------- */

@@ -15,7 +15,7 @@
   var K = 1.22;                      // poster display scale
   var HW = 149 * K;                  // half poster width
   var W = 850;                       // half room width
-  var B = -650;                      // back wall z
+  var B = -(parseFloat(getComputedStyle(root.querySelector('[data-world]')).getPropertyValue('--depth')) || 740);   // back wall z (--depth in css/intro.css)
   var R = 450;                       // corner radius
   var A = W - R;                     // half length of the straight back wall
   var L = Math.PI * R / 2;           // corner arc length
