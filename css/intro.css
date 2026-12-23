@@ -328,11 +328,18 @@ a:hover { color: var(--sky-ink); }
 
 /* ---------- small screens ---------- */
 @media (max-width: 900px) {
+  .intro__header { flex-wrap: nowrap; padding: 10px 16px 0; }   /* one line, same margins as the sub pages */
   .intro__nav { display: none; }
   .intro__caption { display: none; }
   .intro__title { font-size: 34px; }
   .intro__progress, .intro__hint { display: none; }
-  .intro__title-block { bottom: 64px; }
+  .intro__title-block { left: 16px; bottom: 64px; }
+}
+@media (max-width: 380px) {
+  .intro__header { gap: 8px; }
+  .intro__actions { gap: 4px; }
+  .intro__login { padding: 12px 6px; white-space: nowrap; }
+  .intro__header .pill-btn { padding: 12px 14px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .detail__card { animation: none; }

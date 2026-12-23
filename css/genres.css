@@ -129,7 +129,19 @@
 }
 
 /* ---------- mouse drag ---------- */
-.genres__viewport { cursor: grab; }
-.genres.is-dragging .genres__viewport { cursor: grabbing; user-select: none; }
+.genres__pin { cursor: grab; user-select: none; -webkit-user-select: none; }
+.genres.is-dragging .genres__pin, .genres.is-dragging .genres__pin * { cursor: grabbing; }
 .genres.is-dragging .g-show__poster { pointer-events: none; }
-@media (max-width: 900px) { .genres__viewport { cursor: auto; } }
+.genres.is-dragging .genres__viewport { scroll-snap-type: none; }
+@media (max-width: 900px) { .genres__pin { cursor: auto; } .genres__viewport { cursor: grab; } }
+
+/* ---------- scrollbar under the row (narrow screens): slim, in the site's yellow ---------- */
+@media (max-width: 900px) {
+  .genres__viewport { padding-bottom: 32px; }
+  .genres__viewport::-webkit-scrollbar { height: 4px; }
+  .genres__viewport::-webkit-scrollbar-track { margin: 0 20px; border-radius: 4px; background: rgba(255,255,255,.14); }
+  .genres__viewport::-webkit-scrollbar-thumb { border-radius: 4px; background: var(--yellow); }
+  @supports not selector(::-webkit-scrollbar) {
+    .genres__viewport { scrollbar-width: thin; scrollbar-color: var(--yellow) rgba(255,255,255,.14); }
+  }
+}

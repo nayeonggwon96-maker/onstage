@@ -128,30 +128,48 @@
   });
 
   /* ---------- drag with the mouse to slide the strip ----------
+     Works anywhere in the section except the genre tabs.
      Wide screens: the strip follows the page scroll, so dragging moves the
      page (1px of drag = 1px of strip). Narrow screens: it moves the row.
      Touch keeps its native swipe; only mouse/pen drags are handled here. */
-  var drag = null, glide = 0, justDragged = false;
+  var pin = root.querySelector('.genres__pin');
+  var drag = null, glide = 0, justDragged = false, snapTimer = 0;
+  function stripTop() { return root.getBoundingClientRect().top + window.scrollY; }
   function scrollPos() { return narrow.matches ? viewport.scrollLeft : window.scrollY; }
+  function inStrip(v) { var top = stripTop(); return Math.max(top, Math.min(top + dist, v)); }
   function setPos(v) {
     if (narrow.matches) { viewport.scrollLeft = v; return; }
-    var top = root.getBoundingClientRect().top + window.scrollY;
-    v = Math.max(top, Math.min(top + dist, v));          // stay inside the strip while dragging
     window.scrollTo({ top: v, behavior: 'instant' });
   }
-  viewport.addEventListener('pointerdown', function (e) {
+  pin.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'touch' || e.button !== 0) return;
-    if (e.target.closest('a')) return;                  // links keep working normally
-    cancelAnimationFrame(glide);
-    drag = { x: e.clientX, start: scrollPos(), lx: e.clientX, lt: performance.now(), v: 0, moved: false };
+    if (e.target.closest('[data-genre-tabs]')) return;
+    if (narrow.matches && !viewport.contains(e.target)) return;
+    cancelAnimationFrame(glide); clearTimeout(snapTimer);
+    drag = { x: e.clientX, cx: e.clientX, start: 0, lag: 0, lx: e.clientX, lt: performance.now(), v: 0, moved: false };
   });
+  function follow() {
+    if (!drag || !drag.moved) return;
+    var v = drag.start - (drag.cx - drag.x);
+    if (!narrow.matches) v = inStrip(v);
+    // section not pinned yet: ease the page into place while the strip follows the mouse
+    drag.lag = Math.abs(drag.lag) < 1 || reduceMotion ? 0 : drag.lag * 0.8;
+    setPos(v + drag.lag);
+    glide = requestAnimationFrame(follow);
+  }
   window.addEventListener('pointermove', function (e) {
     if (!drag) return;
-    var dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; root.classList.add('is-dragging'); }
-    if (!drag.moved) return;
+    drag.cx = e.clientX;
+    if (!drag.moved) {
+      if (Math.abs(e.clientX - drag.x) <= 6) return;
+      drag.moved = true;
+      root.classList.add('is-dragging');
+      var pos = scrollPos();
+      drag.start = narrow.matches ? pos : inStrip(pos);
+      drag.lag = pos - drag.start;
+      glide = requestAnimationFrame(follow);
+    }
     e.preventDefault();
-    setPos(drag.start - dx);
     var now = performance.now(), dt = now - drag.lt;
     if (dt > 0) drag.v = drag.v * 0.5 + ((e.clientX - drag.lx) / dt) * 0.5;
     drag.lx = e.clientX; drag.lt = now;
@@ -159,16 +177,31 @@
   function endDrag() {
     if (!drag) return;
     var d = drag; drag = null;
-    root.classList.remove('is-dragging');
     if (!d.moved) return;
+    cancelAnimationFrame(glide);
     justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+    var still = performance.now() - d.lt > 80;           // held still before letting go: no glide
+    var v = still ? 0 : -d.v * 16;                       // px per frame
+    var end = d.start - (d.cx - d.x);
+    if (narrow.matches) {
+      // settle on the nearest room, then hand back to the row's own snapping
+      var aim = end + v * 8, best = 0, max = viewport.scrollWidth - viewport.clientWidth;
+      rooms.concat(track.querySelector('.g-end')).forEach(function (el) {
+        var x = Math.min(el.offsetLeft, max);
+        if (Math.abs(x - aim) < Math.abs(best - aim)) best = x;
+      });
+      viewport.scrollTo({ left: best, behavior: reduceMotion ? 'auto' : 'smooth' });
+      snapTimer = setTimeout(function () { root.classList.remove('is-dragging'); }, 600);
+      return;
+    }
+    root.classList.remove('is-dragging');
+    setPos(inStrip(end));
     // let it glide a little after release
-    var v = -d.v * 16;                                   // px per frame
     if (reduceMotion || Math.abs(v) < 1) return;
     (function step() {
       v *= 0.92;
       if (Math.abs(v) < 0.5) return;
-      setPos(scrollPos() + v);
+      setPos(inStrip(scrollPos() + v));
       glide = requestAnimationFrame(step);
     })();
   }
@@ -176,12 +209,12 @@
   window.addEventListener('pointercancel', endDrag);
   // a drag must not count as a click on a poster or button
   track.addEventListener('click', function (e) { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
-  viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  pin.addEventListener('dragstart', function (e) { e.preventDefault(); });
   // a sideways swipe on a trackpad moves the strip too
   viewport.addEventListener('wheel', function (e) {
     if (narrow.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault();
-    setPos(scrollPos() + e.deltaX);
+    setPos(inStrip(scrollPos() + e.deltaX));
   }, { passive: false });
 
   var ticking = false;
